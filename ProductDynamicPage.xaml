@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppMVVMDEMO.Pages.ProductDynamicPage"
+             Title="ProductDynamicPage"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- HEADER -->
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,Auto,Auto"
+              Padding="16,8,16,8"
+              ColumnSpacing="16">
+
+            <Label Grid.Column="0"
+                   Text="Products"
+                   FontFamily="Arial"
+                   FontAttributes="Bold"
+                   FontSize="28"
+                   VerticalOptions="Center"
+                   LineBreakMode="TailTruncation" />
+
+            <!-- Header QR scanner -->
+            <Border Grid.Column="1"
+                    WidthRequest="32"
+                    HeightRequest="32"
+                    StrokeThickness="0"
+                    BackgroundColor="Transparent"
+                    Padding="0"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnScanQrTapped" />
+                </Border.GestureRecognizers>
+
+                <Image Source="qr_scan.png"
+                       WidthRequest="24"
+                       HeightRequest="24"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </Border>
+
+            <!-- Wallet -->
+            <Image Grid.Column="2"
+                   Source="wallet.png"
+                   WidthRequest="24"
+                   HeightRequest="24"
+                   Aspect="AspectFit"
+                   HorizontalOptions="End"
+                   VerticalOptions="Center" />
+        </Grid>
+
+        <!-- EXISTING PRODUCTS CONTENT -->
+        <RefreshView x:Name="productsRefreshView"
+                     Grid.Row="1"
+                     Refreshing="ProductsRefreshView_Refreshing">
+
+            <ScrollView HorizontalScrollBarVisibility="Never"
+                        VerticalScrollBarVisibility="Default">
+
+                <VerticalStackLayout Padding="16,8,16,24"
+                                     Spacing="14"
+                                     HorizontalOptions="Fill">
+
+                    <Label x:Name="productCountLabel"
+                           Text="Products Available"
+                           FontFamily="Arial"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Fill" />
+
+                    <VerticalStackLayout x:Name="productsPanel"
+                                         Spacing="4"
+                                         HorizontalOptions="Fill" />
+                </VerticalStackLayout>
+            </ScrollView>
+        </RefreshView>
+
+        <!-- QR POPUP OVERLAY: covers both root grid rows -->
+        <Grid x:Name="qrPopupOverlay"
+              Grid.Row="0"
+              Grid.RowSpan="2"
+              IsVisible="False"
+              ZIndex="999"
+              BackgroundColor="#80000000"
+              HorizontalOptions="Fill"
+              VerticalOptions="Fill">
+
+            <Border WidthRequest="300"
+                    Padding="20"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 20">
+
+                <VerticalStackLayout Spacing="16">
+
+                    <Label Text="Product QR Code"
+                           FontFamily="Arial"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="Black"
+                           HorizontalOptions="Center" />
+
+                    <!-- QR visual is inserted here by C# -->
+                    <Grid x:Name="qrCodeContainer"
+                          WidthRequest="220"
+                          HeightRequest="220"
+                          HorizontalOptions="Center"
+                          VerticalOptions="Center" />
+
+                    <Button Text="Close"
+                            FontFamily="Arial"
+                            TextColor="White"
+                            BackgroundColor="#333333"
+                            CornerRadius="10"
+                            Clicked="OnQrCloseClicked" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <!-- EXISTING PRODUCT LOADING OVERLAY -->
+        <Grid x:Name="loadingLayout"
+              Grid.Row="0"
+              Grid.RowSpan="2"
+              IsVisible="False"
+              BackgroundColor="White"
+              HorizontalOptions="Fill"
+              VerticalOptions="Fill"
+              ZIndex="1000">
+
+            <Grid WidthRequest="180"
+                  HeightRequest="180"
+                  HorizontalOptions="Center"
+                  VerticalOptions="Center"
+                  TranslationY="-20">
+
+                <Grid x:Name="rippleContainer"
+                      WidthRequest="180"
+                      HeightRequest="180"
+                      HorizontalOptions="Center"
+                      VerticalOptions="Center" />
+
+                <Image Source="cow.png"
+                       WidthRequest="55"
+                       HeightRequest="55"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       ZIndex="10" />
+            </Grid>
+
+            <Label Text="Loading Products............"
+                   FontFamily="Arial"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   TranslationY="75" />
+        </Grid>
+
+    </Grid>
+</ContentPage>

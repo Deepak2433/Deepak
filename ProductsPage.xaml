@@ -1,0 +1,593 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppMVVMDEMO.Pages.ProductsPage"
+
+             Shell.NavBarIsVisible="False">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,5,20,20" Spacing="20">
+        <Grid ColumnDefinitions="*,Auto">
+            <VerticalStackLayout>
+                <Label
+                    Text="Products"
+                    FontAttributes="Bold"
+                    FontSize="30"/>
+            </VerticalStackLayout>
+            <Image
+                  Grid.Column="1"
+                Source="wallet.png"
+                WidthRequest="25"
+                HeightRequest="25"/>
+        </Grid>
+
+        <Label 
+            Text="4 Products Available"
+            FontSize="20"
+            FontAttributes="Bold"/>
+
+            <Border
+    Margin="0,10"
+    Padding="15"
+    BackgroundColor="White"
+    Stroke="#E5E5E5"
+    StrokeShape="RoundRectangle 20">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <!-- Top Section -->
+                    <Grid ColumnDefinitions="100,*">
+
+                        <Image
+                Source="milktoned.png"
+                WidthRequest="90"
+                HeightRequest="90"
+                Aspect="AspectFit"/>
+
+                        <VerticalStackLayout
+                Grid.Column="1"
+                Spacing="5">
+
+                            <Label
+                    Text="Full Cream Milk"
+                    FontSize="20"
+                    FontAttributes="Bold"/>
+
+                            <Label
+                    Text="500 ML | 4 days shelf life"
+                    FontSize="14"
+                    TextColor="Gray"/>
+
+                            <HorizontalStackLayout Spacing="8">
+
+                                <Border
+                        BackgroundColor="#EAF8FF"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 8"
+                        Padding="8,4">
+
+                                    <Label Text="6% Fat"/>
+
+                                </Border>
+
+                                <Border
+                        BackgroundColor="#FFF8E5"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 8"
+                        Padding="8,4">
+
+                                    <Label Text="Rich &amp; Creamy"/>
+
+                                </Border>
+
+                            </HorizontalStackLayout>
+
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                    <!-- Bottom Section -->
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+
+                        <Label
+                Text="₹38"
+                FontSize="26"
+                FontAttributes="Bold"
+                VerticalOptions="Center"/>
+
+                        <Image
+                Grid.Column="2"
+                Source="calendar.png"
+                WidthRequest="28"
+                HeightRequest="28"
+                HorizontalOptions="End"/>
+
+                    </Grid>
+
+                    <Grid
+            ColumnDefinitions="*,*"
+            ColumnSpacing="15">
+
+                        <Button
+                Text="Subscribe"
+                BackgroundColor="White"
+                BorderColor="Black"
+                BorderWidth="1"
+                TextColor="Black"
+                CornerRadius="12"/>
+
+                        <Grid Grid.Column="1">
+
+                            <!-- Add Button -->
+                            <Button
+        x:Name="btnAdd"
+        Text="Add"
+        BackgroundColor="Black"
+        TextColor="White"
+        CornerRadius="12"
+        Clicked="OnAddClicked"/>
+
+                            <!-- Quantity Layout -->
+                            <Grid
+        x:Name="QuantityLayout"
+        IsVisible="False"
+        ColumnDefinitions="40,40,40"
+        HorizontalOptions="Center"
+        VerticalOptions="Center">
+
+                                <Button
+            Grid.Column="0"
+            Text="-"
+            Clicked="OnMinusClicked"
+                                    BackgroundColor="Black"/>
+
+                                <Label
+            x:Name="lblQuantity"
+            Grid.Column="1"
+            Text="1"
+            HorizontalTextAlignment="Center"
+            VerticalTextAlignment="Center"
+            FontSize="18"
+            FontAttributes="Bold"/>
+
+                                <Button
+            Grid.Column="2"
+            Text="+"
+            Clicked="OnPlusClicked" 
+                                    BackgroundColor="Black"/>
+
+                            </Grid>
+
+                        </Grid>
+
+                    </Grid>
+
+                    <Label
+            Text="Delivery for 30th Jul"
+            HorizontalOptions="End"
+            TextColor="Gray"
+            FontSize="12"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Border Margin="0,10"
+                    Padding="15"
+                    BackgroundColor="White"
+                    Stroke="#E5E5E5"
+                    StrokeShape="RoundRectangle 20">
+                <VerticalStackLayout Spacing="12">
+
+                    <Grid ColumnDefinitions="100,*">
+                        <Image 
+                            Source="tonedmilk.png"
+                            WidthRequest="90"
+                            HeightRequest="90"
+                            Aspect="AspectFit"/>
+                        <VerticalStackLayout
+                             Grid.Column="1"
+                             Spacing="5">
+                            <Label Text="Toned Milk"
+                                   FontSize="20"
+                                   FontAttributes="Bold"/>
+                            <Label Text="500ML | 6 days Shelf Life"
+                                   FontSize="14"
+                                   TextColor="Gray"/>
+                            <HorizontalStackLayout Spacing="8">
+                                <Border 
+                                    BackgroundColor="LightPink"
+                                    StrokeThickness="0"
+                                     StrokeShape="RoundRectangle 8"
+                                     Padding="8,4">
+                                    <Label Text="3.0%Fat"/>
+                                </Border>
+
+                                <Border 
+                                    BackgroundColor="LightGreen"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 8">
+                                    <Label Text="Rich &amp; Toned"
+                                           Padding="4"/>
+                                </Border>
+                                
+                            </HorizontalStackLayout>
+
+                        </VerticalStackLayout>
+                         </Grid>
+
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+
+                        <Label 
+                            Text="₹33"
+                            FontSize="26"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center"/>
+                        <Image 
+                            Grid.Column="2"
+                            Source="calendar.png"
+                            WidthRequest="28"
+                            HeightRequest="28"
+                            HorizontalOptions="End"
+                            />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="15">
+                        <Button
+                            Text="Subscribe"
+                            BackgroundColor="White"
+                            BorderColor="Black"
+                            BorderWidth="1"
+                            TextColor="Black"
+                            CornerRadius="12"/>
+                        <Grid Grid.Column="1">
+
+                            <!-- Add Button -->
+                            <Button
+        x:Name="btnTonedMilkAdd"
+        Text="Add"
+        BackgroundColor="Black"
+        TextColor="White"
+        CornerRadius="12"
+        Clicked="OnTonedMilkAddClicked"/>
+
+                            <!-- Quantity Layout -->
+                            <HorizontalStackLayout
+        x:Name="TonedMilkQuantityLayout"
+        IsVisible="False"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"
+        Spacing="8">
+
+                                <Button
+            Text="-"
+            WidthRequest="35"
+            HeightRequest="35"
+            Clicked="OnTonedMilkMinusClicked" 
+                                    BackgroundColor="Black"/>
+
+                                <Label
+            x:Name="lblTonedMilkQuantity"
+            Text="1"
+            FontSize="18"
+            FontAttributes="Bold"
+            VerticalOptions="Center"/>
+
+                                <Button
+            Text="+"
+            WidthRequest="35"
+            HeightRequest="35"
+            Clicked="OnTonedMilkPlusClicked" BackgroundColor="Black"/>
+
+                            </HorizontalStackLayout>
+
+                        </Grid>
+
+                    </Grid>
+
+                    <Label 
+                        Text="Delivery for 31th Jul"
+                        HorizontalOptions="End"
+                        TextColor="Gray"
+                        FontSize="12"/>
+                </VerticalStackLayout>
+                
+                
+            </Border>
+
+            <Border
+Margin="0,10"
+Padding="15"
+BackgroundColor="White"
+Stroke="#E5E5E5"
+StrokeShape="RoundRectangle 20">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <!-- Top Section -->
+                    <Grid ColumnDefinitions="100,*">
+
+                        <Image
+            Source="doubletone.png"
+            WidthRequest="90"
+            HeightRequest="90"
+            Aspect="AspectFit"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            />
+
+                        <VerticalStackLayout
+            Grid.Column="1"
+            Spacing="5">
+
+                            <Label
+                Text="Double Toned Milk"
+                FontSize="20"
+                FontAttributes="Bold"/>
+
+                            <Label
+                Text="500 ML | 2 days shelf life"
+                FontSize="14"
+                TextColor="Gray"/>
+
+                            <HorizontalStackLayout Spacing="8">
+
+                                <Border
+                    BackgroundColor="#EAF8FF"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 8"
+                    Padding="8,4">
+
+                                    <Label Text="1.5% Fat"/>
+
+                                </Border>
+
+                                <Border
+                    BackgroundColor="#FFF8E5"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 8"
+                    Padding="8,4">
+
+                                    <Label Text="Light &amp; Toned"/>
+
+                                </Border>
+
+                            </HorizontalStackLayout>
+
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                    <!-- Bottom Section -->
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+
+                        <Label
+            Text="₹31"
+            FontSize="26"
+            FontAttributes="Bold"
+            VerticalOptions="Center"/>
+
+                        <Image
+            Grid.Column="2"
+            Source="calendar.png"
+            WidthRequest="28"
+            HeightRequest="28"
+            HorizontalOptions="End"/>
+
+                    </Grid>
+
+                    <Grid
+        ColumnDefinitions="*,*"
+        ColumnSpacing="15">
+
+                        <Button
+            Text="Subscribe"
+            BackgroundColor="White"
+            BorderColor="Black"
+            BorderWidth="1"
+            TextColor="Black"
+            CornerRadius="12"/>
+
+                        <Grid Grid.Column="1">
+
+                            <!-- Add Button -->
+                            <Button
+        x:Name="btnDoubleTonedMilkAdd"
+        Text="Add"
+        BackgroundColor="Black"
+        TextColor="White"
+        CornerRadius="12"
+        Clicked="OnDoubleTonedMilkAddClicked"/>
+
+                            <!-- Quantity Layout -->
+                            <HorizontalStackLayout
+        x:Name="DoubleTonedMilkQuantityLayout"
+        IsVisible="False"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"
+        Spacing="8">
+
+                                <Button
+            Text="-"
+            WidthRequest="35"
+            HeightRequest="35"
+            Clicked="OnDoubleTonedMilkMinusClicked"
+                                     BackgroundColor="Black"/>
+
+                                <Label
+            x:Name="lblDoubleTonedMilkQuantity"
+            Text="1"
+            FontSize="18"
+            FontAttributes="Bold"
+            VerticalOptions="Center"/>
+
+                                <Button
+            Text="+"
+            WidthRequest="35"
+            HeightRequest="35"
+            Clicked="OnDoubleTonedMilkPlusClicked"  
+                                    BackgroundColor="Black"/>
+
+                            </HorizontalStackLayout>
+
+                        </Grid>
+
+                    </Grid>
+
+                    <Label
+        Text="Delivery for 30th Jul"
+        HorizontalOptions="End"
+        TextColor="Gray"
+        FontSize="12"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Border
+Margin="0,10"
+Padding="15"
+BackgroundColor="White"
+Stroke="#E5E5E5"
+StrokeShape="RoundRectangle 20">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <!-- Top Section -->
+                    <Grid ColumnDefinitions="100,*">
+
+                        <Image
+            Source="standardisedm.png"
+            WidthRequest="90"
+            HeightRequest="90"
+            Aspect="AspectFit"/>
+
+                        <VerticalStackLayout
+            Grid.Column="1"
+            Spacing="5">
+
+                            <Label
+                Text="Standardised Milk"
+                FontSize="20"
+                FontAttributes="Bold"/>
+
+                            <Label
+                Text="500 ML | 6 days shelf life"
+                FontSize="14"
+                TextColor="Gray"/>
+
+                            <HorizontalStackLayout Spacing="8">
+
+                                <Border
+                    BackgroundColor="LightPink"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 8"
+                    Padding="8,4">
+
+                                    <Label Text="4.5% Fat"/>
+
+                                </Border>
+
+                                <Border
+                    BackgroundColor="#FFF8E5"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 8"
+                    Padding="8,4">
+
+                                    <Label Text="Light &amp; Creamy"/>
+
+                                </Border>
+
+                            </HorizontalStackLayout>
+
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                    <!-- Bottom Section -->
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+
+                        <Label
+            Text="₹35"
+            FontSize="26"
+            FontAttributes="Bold"
+            VerticalOptions="Center"/>
+
+                        <Image
+            Grid.Column="2"
+            Source="calendar.png"
+            WidthRequest="28"
+            HeightRequest="28"
+            HorizontalOptions="End"/>
+
+                    </Grid>
+
+                    <Grid
+        ColumnDefinitions="*,*"
+        ColumnSpacing="15">
+
+                        <Button
+            Text="Subscribe"
+            BackgroundColor="White"
+            BorderColor="Black"
+            BorderWidth="1"
+            TextColor="Black"
+            CornerRadius="12"/>
+                        <Grid Grid.Column="1">
+
+                            <!-- Add Button -->
+                            <Button
+        x:Name="btnStandardisedMilkAdd"
+        Text="Add"
+        BackgroundColor="Black"
+        TextColor="White"
+        CornerRadius="12"
+        Clicked="OnStandardisedMilkAddClicked"/>
+
+                            <!-- Quantity Layout -->
+                            <HorizontalStackLayout
+        x:Name="StandardisedMilkQuantityLayout"
+        IsVisible="False"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"
+        Spacing="8">
+
+                                <Button
+            Text="-"
+            WidthRequest="35"
+            HeightRequest="35"
+            Clicked="OnStandardisedMilkMinusClicked" 
+                                    BackgroundColor="Black"/>
+
+                                <Label
+            x:Name="lblStandardisedMilkQuantity"
+            Text="1"
+            FontSize="18"
+            FontAttributes="Bold"
+            VerticalOptions="Center"/>
+
+                                <Button
+            Text="+"
+            WidthRequest="35"
+            HeightRequest="35"
+            Clicked="OnStandardisedMilkPlusClicked" BackgroundColor="Black"/>
+
+                            </HorizontalStackLayout>
+
+                        </Grid>
+
+                    </Grid>
+
+                    <Label
+        Text="Delivery for 30th Jul"
+        HorizontalOptions="End"
+        TextColor="Gray"
+        FontSize="12"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
