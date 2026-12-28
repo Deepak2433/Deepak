@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppMVVMDEMO.Pages.ProfileDetailsPage"
+             Title="ProfileDetailsPage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False">
+
+    <ScrollView> <VerticalStackLayout>
+    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="20">
+            <VerticalStackLayout>
+                <Image Margin="20,20,0,0" HorizontalOptions="Start"  Source="left.png" WidthRequest="25"
+                HeightRequest="25">
+
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="Back_Tapped"/>
+                    </Image.GestureRecognizers>
+                </Image>
+                
+                <Label Margin="20,10,0,0"  Text="Profile Details" FontAttributes="Bold"  
+                   FontSize="25"/>
+            </VerticalStackLayout>
+            <Grid Grid.Row="1">
+           <VerticalStackLayout Margin="20,0,20,0"  Spacing="20">
+                    <Label Text="First Name" FontSize="16" TextColor="#333"/>
+                    <Border Stroke="#ddd" StrokeThickness="1" BackgroundColor="White"
+                        StrokeShape="RoundRectangle 10">
+                        <Entry x:Name="FirstNameEntry" 
+                           Placeholder="Enter Your Name"
+                           FontSize="16"
+                           BackgroundColor="White" 
+                           TextColor="#333"
+                           PlaceholderColor="#aaa" Margin="0"/>
+                    </Border>
+
+                    <Label Text="Last Name(Optional)" FontSize="16" TextColor="#333"/>
+                    <Border Stroke="#ddd" StrokeThickness="1" BackgroundColor="White"
+        StrokeShape="RoundRectangle 10">
+                        <Entry x:Name="LastNameEntry" 
+           Placeholder="Enter Your Last Name"
+           FontSize="16"
+           BackgroundColor="White" 
+           TextColor="#333"
+           PlaceholderColor="#aaa" Margin="0"/>
+                    </Border>
+
+                    <Label Text="Mobile Number" FontSize="16" TextColor="#333"/>
+                    <Border Stroke="#ddd" StrokeThickness="1" BackgroundColor="White"
+        StrokeShape="RoundRectangle 10">
+                        <Entry x:Name="MobileEntry" 
+                       
+           FontSize="16"
+           IsReadOnly="False"
+           BackgroundColor="White" 
+           TextColor="#333"
+           PlaceholderColor="#aaa" Margin="0"/>
+                    </Border>
+
+
+                    <Label Text="Email Address (Optional)" FontSize="16" TextColor="#333"/>
+                    <Border Stroke="#ddd" StrokeThickness="1" BackgroundColor="White"
+StrokeShape="RoundRectangle 10">
+                        <Entry x:Name="EmailAddressEntry"  Keyboard="Email"
+   
+   FontSize="16"
+
+   BackgroundColor="White" 
+   TextColor="#333"
+   PlaceholderColor="#aaa" Margin="0"/>
+                    </Border>
+
+                    <Label Text="Birthday(Optional)" FontSize="16" TextColor="#333"/>
+                    <Border Stroke="#ddd" StrokeThickness="1" BackgroundColor="White"
+StrokeShape="RoundRectangle 10">
+                        <DatePicker
+        x:Name="BirthdayPicker"
+        Format="dd/MM/yyyy"
+        FontSize="16"
+        BackgroundColor="Transparent"
+        TextColor="#333"
+        Margin="0"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Grid>
+
+            <Grid Grid.Row="3">
+                <Button Margin="10,80,10,10"  Text="Save Changes" TextColor="White" BackgroundColor="Black" 
+                        Clicked="SavedChanges_Clicked"/>
+
+
+
+
+
+
+            </Grid>
+
+
+
+
+        </Grid>
+    </VerticalStackLayout>
+
+    </ScrollView>
+</ContentPage>

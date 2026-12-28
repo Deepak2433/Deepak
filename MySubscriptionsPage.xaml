@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppMVVMDEMO.Pages.MySubscriptionsPage"
+             xmlns:controls="clr-namespace:MauiAppMVVMDEMO.Pages.Common.Controls"
+             BackgroundColor="White"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*"
+          Padding="20,15,20,0">
+
+        <!-- HEADER -->
+        <Grid
+            Grid.Row="0"
+            ColumnDefinitions="44,*"
+            ColumnSpacing="8"
+            HeightRequest="44">
+
+            <controls:UniversalBackButton
+                Grid.Column="0"
+                HorizontalOptions="Start"
+                VerticalOptions="Center" />
+
+            <Label
+                Grid.Column="1"
+                Text="My Subscriptions"
+                FontSize="18.5"
+                FontAttributes="Bold"
+                VerticalOptions="Center"
+                TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+        </Grid>
+
+        <!-- TABS -->
+        <Grid
+            Grid.Row="1"
+            ColumnDefinitions="*,*,*"
+            ColumnSpacing="18"
+            Margin="0,15,0,15">
+
+
+
+
+            <!-- ACTIVE -->
+            <Border x:Name="ActiveTab"
+                    Grid.Column="0"
+                    HeightRequest="30"
+                    Stroke="#E0E0E0"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 10"
+                    BackgroundColor="#FFD978">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer
+                        Tapped="OnActiveTabClicked" />
+                </Border.GestureRecognizers>
+
+                <Label x:Name="ActiveTabLabel"
+                       Text="Active (0)"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       TextColor="#151515"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </Border>
+
+            <!-- PAUSED -->
+            <Border x:Name="PausedTab"
+                    Grid.Column="1"
+                    HeightRequest="30"
+                    Stroke="#E0E0E0"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 10"
+                    BackgroundColor="White">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer
+                        Tapped="OnPausedTabClicked" />
+                </Border.GestureRecognizers>
+
+                <Label x:Name="PausedTabLabel"
+                       Text="Paused (0)"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       TextColor="#151515"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </Border>
+
+            <!-- UPCOMING -->
+            <Border x:Name="UpcomingTab"
+                    Grid.Column="2"
+                    HeightRequest="30"
+                    Stroke="#E0E0E0"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 10"
+                    BackgroundColor="White">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer
+                        Tapped="OnUpcomingTabClicked" />
+                </Border.GestureRecognizers>
+
+                <Label x:Name="UpcomingTabLabel"
+                       Text="Upcoming (0)"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       TextColor="#151515"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </Border>
+
+        </Grid>
+
+        <!-- REFRESH VIEW -->
+        <RefreshView x:Name="PageRefreshView"
+                     Grid.Row="3"
+                     IsRefreshing="False"
+                     Refreshing="PageRefreshView_Refreshing">
+
+            <!-- SCROLL VIEW -->
+            <ScrollView x:Name="MainScrollView"
+                        VerticalScrollBarVisibility="Never">
+
+                <Grid x:Name="ContentArea">
+
+                    <!-- ACTIVE -->
+                    <VerticalStackLayout x:Name="ActiveContent"
+                                         IsVisible="True"
+                                         Spacing="10"
+                                         Padding="0,0,0,20">
+                    </VerticalStackLayout>
+
+                    <!-- PAUSED -->
+                    <VerticalStackLayout x:Name="PausedContent"
+                                         IsVisible="False"
+                                         Spacing="10"
+                                         Padding="0,0,0,20">
+                    </VerticalStackLayout>
+
+                    <!-- UPCOMING -->
+                    <Grid x:Name="UpcomingContent"
+                          IsVisible="False">
+
+                        <Border HeightRequest="130"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 28"
+                                BackgroundColor="#F8F8F8"
+                                VerticalOptions="Start">
+
+                            <Label Text="No Upcoming Subscriptions"
+                                   FontSize="18"
+                                   TextColor="#C7C7C7"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+
+                        </Border>
+
+                    </Grid>
+
+                </Grid>
+
+            </ScrollView>
+
+        </RefreshView>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppMVVMDEMO.Pages.MyOrdersPage"
+             Title="MyOrdersPage"
+             Shell.NavBarIsVisible="False">
+
+    <!-- ========================================================= -->
+    <!-- REFRESH VIEW -->
+    <!-- ========================================================= -->
+
+    <RefreshView
+        x:Name="PageRefreshView"
+        Refreshing="PageRefreshView_Refreshing">
+
+        <ScrollView
+            x:Name="MainScrollView">
+
+            <VerticalStackLayout>
+
+                <!-- ===================================================== -->
+                <!-- HEADER -->
+                <!-- ===================================================== -->
+
+                <Grid ColumnDefinitions="*,Auto"
+                      Padding="10">
+
+                    <VerticalStackLayout Margin="20,5,20,0">
+
+                        <Label
+                            Text="MyOrders"
+                            FontAttributes="Bold"
+                            FontSize="30"/>
+
+                    </VerticalStackLayout>
+
+                    <Image
+                        Source="wallet.png"
+                        Grid.Column="1"
+                        HeightRequest="25"
+                        WidthRequest="25"/>
+
+                </Grid>
+
+
+                <!-- ===================================================== -->
+                <!-- CUT OFF MESSAGE -->
+                <!-- ===================================================== -->
+
+                <Border
+                    Margin="20,15,20,0"
+                    Padding="12,10"
+                    BackgroundColor="#F5F3F1"
+                    StrokeShape="RoundRectangle 8">
+
+                    <Label
+                        Text="Place order for tomorrow before 10:00 PM"
+                        FontSize="16"
+                        TextColor="#4A4A4A"
+                        VerticalOptions="Center"/>
+
+                </Border>
+
+
+                <!-- ===================================================== -->
+                <!-- MONTH -->
+                <!-- ===================================================== -->
+
+                <Grid Margin="20,20,20,10"
+                      ColumnSpacing="0"
+                      ColumnDefinitions="Auto,*,Auto">
+
+                    <HorizontalStackLayout
+                        Grid.Column="0"
+                        Spacing="8"
+                        VerticalOptions="Center"
+                        HorizontalOptions="Start">
+
+                        <Image
+                            Source="left.png"
+                            WidthRequest="20"
+                            HeightRequest="20"
+                            VerticalOptions="Center">
+
+                            <Image.GestureRecognizers>
+
+                                <TapGestureRecognizer
+                                    Tapped="PreviousMonth_Tapped"/>
+
+                            </Image.GestureRecognizers>
+
+                        </Image>
+
+
+                        <Label
+                            x:Name="monthlabel"
+                            Text="August 2026"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center"
+                            LineBreakMode="NoWrap"/>
+
+
+                        <Image
+                            Source="right.png"
+                            WidthRequest="20"
+                            HeightRequest="20"
+                            VerticalOptions="Center">
+
+                            <Image.GestureRecognizers>
+
+                                <TapGestureRecognizer
+                                    Tapped="NextMonth_Tapped"/>
+
+                            </Image.GestureRecognizers>
+
+                        </Image>
+
+                    </HorizontalStackLayout>
+
+                    <BoxView
+        Grid.Column="1"
+        HorizontalOptions="Fill"
+        Opacity="0" />
+
+
+                    <!-- ================================================= -->
+                    <!-- PAUSE DELIVERIES -->
+                    <!-- ================================================= -->
+
+
+                    <Label
+                        Grid.Column="2"
+                        Text="Pause Deliveries"
+                       
+                        FontSize="18"
+                        TextDecorations="Underline"
+                        HorizontalOptions="End"
+                        VerticalOptions="Center"
+                        LineBreakMode="NoWrap">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer
+            Tapped="PauseDeliveries_Tapped" />
+                    </Label.GestureRecognizers>
+
+                    </Label>
+
+                </Grid>
+
+
+                
+                <!-- ===================================================== -->
+                <!-- DATE NAVIGATION -->
+                <!-- ===================================================== -->
+
+                <Grid
+    Margin="20,0,20,0">
+
+                    <!-- DATE SCROLL -->
+
+                    <ScrollView
+        x:Name="DatesScrollView"
+        Orientation="Horizontal"
+        HorizontalScrollBarVisibility="Never"
+        HorizontalOptions="Fill"
+        VerticalOptions="Center"
+                        Scrolled="DatesScrollView_Scrolled">
+
+                        <HorizontalStackLayout
+            x:Name="dateLayout"
+            Spacing="5"
+            Padding="5,0">
+
+                        </HorizontalStackLayout>
+
+                    </ScrollView>
+
+                </Grid>
+                
+
+
+
+                <!-- ===================================================== -->
+                <!-- DELIVERY PRODUCTS -->
+                <!-- ===================================================== -->
+
+                <VerticalStackLayout
+                    x:Name="deliveryProductsLayout"
+                    Spacing="0"
+                    Margin="0">
+
+                </VerticalStackLayout>
+
+
+                <!-- ===================================================== -->
+                <!-- ORDER TOTAL -->
+                <!-- ===================================================== -->
+
+                <Border
+                    Margin="20,20"
+                    Padding="15"
+                    BackgroundColor="Gainsboro"
+                    Stroke="Gainsboro">
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <VerticalStackLayout>
+
+                            <Label
+                                Text="Order Total:"
+                                FontSize="20"
+                                FontAttributes="Bold"/>
+
+                        </VerticalStackLayout>
+
+
+                        <Label
+                            x:Name="orderTotalLabel"
+                            Text="₹0"
+                            Grid.Column="1"
+                            FontSize="20"/>
+
+                    </Grid>
+
+                </Border>
+
+
+                <!-- ===================================================== -->
+                <!-- BOTTOM EMPTY AREA -->
+                <!-- ===================================================== -->
+
+                <Grid 
+                    x:Name="NoCheckoutRequiredLayout"
+                    Padding="0,20,0,0">
+
+                    <VerticalStackLayout
+                        HorizontalOptions="Center"
+                        Spacing="10">
+
+                        <Image
+                            Source="shoppingbasket.png"
+                            HeightRequest="100"
+                            WidthRequest="100"/>
+
+                        <Label
+                            Text="No Checkout Requied"
+                            FontSize="20"
+                            TextColor="Gray"/>
+
+                    </VerticalStackLayout>
+
+                </Grid>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </RefreshView>
+
+</ContentPage>

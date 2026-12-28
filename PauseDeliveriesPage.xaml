@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMVVMDEMO.Pages.PauseDeliveriesPage"
+    xmlns:controls="clr-namespace:MauiAppMVVMDEMO.Pages.Common.Controls"
+    Title="PauseDeliveriesPage"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False">
+
+    <ScrollView>
+
+        <VerticalStackLayout Spacing="0">
+
+            <!-- ================================================= -->
+            <!-- BACK BUTTON -->
+            <!-- ================================================= -->
+
+            <controls:UniversalBackButton
+                HorizontalOptions="Start"
+                />
+
+
+            <!-- ================================================= -->
+            <!-- PAGE TITLE -->
+            <!-- ================================================= -->
+
+            <Label
+                Text="Pause Deliveries"
+                FontAttributes="Bold"
+                Padding="20"
+                FontSize="20" />
+
+
+            <!-- ================================================= -->
+            <!-- ACTIVE STATE -->
+            <!--
+                 Visible when deliveries are NOT paused.
+            -->
+            <!-- ================================================= -->
+
+            <Border
+                x:Name="PauseActionSection"
+                Margin="20"
+                Padding="10"
+                StrokeThickness="0.8"
+                StrokeShape="RoundRectangle 10"
+                BackgroundColor="#F6F6F6">
+
+                <VerticalStackLayout>
+
+                    <Label
+                        Text="Going On a Vacation or want to pause"
+                        FontAttributes="Bold"
+                        FontSize="18" />
+
+                    <Label
+                        Text="your deliveries for a while?"
+                        FontSize="18"
+                        FontAttributes="Bold" />
+
+                    <Label
+                        FontSize="14"
+                        Margin="0,10,0,0"
+                        Text="You can pause and resume your deliveries anytime." />
+
+                    <Button
+                        Margin="0,30,0,0"
+                        Text="Add Pause Dates"
+                        ContentLayout="Left,10"
+                        BackgroundColor="Black"
+                        TextColor="White"
+                        CornerRadius="15"
+                        HeightRequest="55"
+                        Clicked="AddPauseDates_Clicked" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+
+            <!-- ================================================= -->
+            <!-- PAUSED STATE -->
+            <!--
+                 Visible when the ENTIRE ACCOUNT is paused.
+            -->
+            <!-- ================================================= -->
+
+            <Border
+                x:Name="ResumeActionSection"
+                IsVisible="False"
+                Margin="20"
+                Padding="16"
+                StrokeThickness="0.8"
+                StrokeShape="RoundRectangle 10"
+                BackgroundColor="#F6F6F6">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <!-- Heading -->
+
+                    <Label
+                        Text="Your deliveries are paused"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        TextColor="Black" />
+
+
+                    <!-- Description -->
+
+                    <Label
+                        Text="All your deliveries are temporarily stopped."
+                        FontSize="14"
+                        TextColor="#555555" />
+
+
+                    <!-- Pause information -->
+
+                    <Border
+                        Margin="0,8,0,4"
+                        Padding="14"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 10"
+                        BackgroundColor="White">
+
+                        <VerticalStackLayout Spacing="5">
+
+                            <Label
+                                Text="Current Pause"
+                                FontSize="13"
+                                TextColor="#777777" />
+
+                            <Label
+                                x:Name="ResumePauseDatesLabel"
+                                Text="Deliveries are currently paused."
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="Black" />
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+
+                    <!-- Resume button -->
+
+
+                    <Grid
+    Margin="0,10,0,0"
+    ColumnDefinitions="*,*"
+    ColumnSpacing="10">
+
+                        <!-- CHANGES -->
+
+                        <Button
+        Grid.Column="0"
+        Text="Changes"
+        BackgroundColor="White"
+        TextColor="Black"
+        BorderColor="Black"
+        BorderWidth="1"
+        CornerRadius="15"
+        HeightRequest="55"
+        Clicked="Changes_Clicked" />
+
+
+                        <!-- RESUME -->
+
+                        <Button
+        Grid.Column="1"
+        Text="Resume Deliveries"
+        BackgroundColor="Black"
+        TextColor="White"
+        CornerRadius="15"
+        HeightRequest="55"
+        Clicked="ResumeDeliveries_Clicked" />
+
+                    </Grid>
+                </VerticalStackLayout>
+
+            </Border>
+
+
+            <!-- ================================================= -->
+            <!-- CALENDAR SECTION -->
+            <!-- ================================================= -->
+
+            <Border
+                x:Name="CalendarSection"
+                IsVisible="False"
+                Margin="20,5,20,20"
+                Padding="15"
+                StrokeThickness="0.8"
+                StrokeShape="RoundRectangle 10"
+                BackgroundColor="White">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <!-- ================================================= -->
+                    <!-- CLOSE CALENDAR -->
+                    <!-- ================================================= -->
+
+                    <Grid HeightRequest="30">
+
+                        <Border
+        HorizontalOptions="End"
+        WidthRequest="40"
+        HeightRequest="40"
+        Margin="0,-5,-5,0"
+        Padding="0"
+        BackgroundColor="White"
+        StrokeThickness="0"
+        StrokeShape="RoundRectangle 20">
+
+                            <Label
+            Text="X"
+            FontSize="30"
+            HorizontalTextAlignment="Center"
+            VerticalTextAlignment="Center"
+            TextColor="Black" />
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                Tapped="CloseCalendar_Tapped" />
+                            </Border.GestureRecognizers>
+
+                        </Border>
+
+                    </Grid>
+
+
+                    <!-- ========================================= -->
+                    <!-- MONTH NAVIGATION -->
+                    <!-- ========================================= -->
+
+                    <Grid
+                        ColumnDefinitions="Auto,*,Auto">
+
+                        <Button
+                            Grid.Column="0"
+                            Text="‹"
+                            FontSize="28"
+                            BackgroundColor="Transparent"
+                            TextColor="Black"
+                            WidthRequest="50"
+                            Clicked="PreviousMonth_Clicked" />
+
+                        <Label
+                            x:Name="MonthYearLabel"
+                            Grid.Column="1"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="Center"
+                            VerticalTextAlignment="Center" />
+
+                        <Button
+                            Grid.Column="2"
+                            Text="›"
+                            FontSize="28"
+                            BackgroundColor="Transparent"
+                            TextColor="Black"
+                            WidthRequest="50"
+                            Clicked="NextMonth_Clicked" />
+
+                    </Grid>
+
+
+                    <!-- ========================================= -->
+                    <!-- WEEK NAMES -->
+                    <!-- ========================================= -->
+
+                    <Grid
+                        ColumnDefinitions="*,*,*,*,*,*,*">
+
+                        <Label
+                            Text="S"
+                            HorizontalTextAlignment="Center"
+                            FontAttributes="Bold" />
+
+                        <Label
+                            Grid.Column="1"
+                            Text="M"
+                            HorizontalTextAlignment="Center"
+                            FontAttributes="Bold" />
+
+                        <Label
+                            Grid.Column="2"
+                            Text="T"
+                            HorizontalTextAlignment="Center"
+                            FontAttributes="Bold" />
+
+                        <Label
+                            Grid.Column="3"
+                            Text="W"
+                            HorizontalTextAlignment="Center"
+                            FontAttributes="Bold" />
+
+                        <Label
+                            Grid.Column="4"
+                            Text="T"
+                            HorizontalTextAlignment="Center"
+                            FontAttributes="Bold" />
+
+                        <Label
+                            Grid.Column="5"
+                            Text="F"
+                            HorizontalTextAlignment="Center"
+                            FontAttributes="Bold" />
+
+                        <Label
+                            Grid.Column="6"
+                            Text="S"
+                            HorizontalTextAlignment="Center"
+                            FontAttributes="Bold" />
+
+                    </Grid>
+
+
+                    <!-- ========================================= -->
+                    <!-- CALENDAR -->
+                    <!-- ========================================= -->
+
+                    <Grid
+                        x:Name="CalendarGrid"
+                        ColumnDefinitions="*,*,*,*,*,*,*"
+                        RowSpacing="5"
+                        ColumnSpacing="5" />
+
+
+                    <!-- ========================================= -->
+                    <!-- SELECTED DATE COUNT -->
+                    <!-- ========================================= -->
+
+                    <Label
+                        x:Name="SelectedDatesLabel"
+                        Text="0 dates selected"
+                        FontSize="14"
+                        HorizontalOptions="Center"
+                        Margin="0,5,0,0" />
+
+
+                    <!-- ========================================= -->
+                    <!-- CLEAR + CONFIRM -->
+                    <!-- ========================================= -->
+
+                    <Grid
+                        ColumnDefinitions="*,*"
+                        ColumnSpacing="10"
+                        Margin="0,5,0,0">
+
+                        <Button
+                            Grid.Column="0"
+                            Text="Clear All"
+                            HeightRequest="50"
+                            CornerRadius="15"
+                            BackgroundColor="White"
+                            TextColor="Black"
+                            BorderColor="Black"
+                            BorderWidth="1"
+                            Clicked="ClearAll_Clicked" />
+
+                        <Button
+                            Grid.Column="1"
+                            Text="Confirm"
+                            HeightRequest="50"
+                            CornerRadius="15"
+                            BackgroundColor="Black"
+                            TextColor="White"
+                            Clicked="Confirm_Clicked" />
+
+                    </Grid>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

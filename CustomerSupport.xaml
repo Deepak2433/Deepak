@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMVVMDEMO.Pages.CustomerSupport">
+
+    <Border
+        WidthRequest="330"
+        HeightRequest="200"
+        BackgroundColor="White"
+        Stroke="#D0D0D0"
+        StrokeThickness="0"
+        StrokeShape="RoundRectangle 28"
+        Padding="10,0,10,0">
+
+        <VerticalStackLayout>
+
+
+            <!-- ================================================= -->
+            <!-- HEADER -->
+            <!-- ================================================= -->
+
+            <Grid
+                ColumnDefinitions="*,Auto"
+                ColumnSpacing="5">
+
+                <!-- TITLE -->
+
+                <Label
+                    Grid.Column="0"
+                    Text="We're always here to help."
+                    FontSize="18"
+                   
+                    TextColor="Black"
+                    LineBreakMode="WordWrap"
+                    VerticalOptions="Center" />
+
+
+                <!-- CLOSE X BUTTON -->
+
+                <Border
+                    Grid.Column="1"
+                    WidthRequest="38"
+                    HeightRequest="38"
+                    BackgroundColor="White"
+                    Stroke="Black"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 19"
+                    Padding="20,0,0,0"
+                    VerticalOptions="Start"
+                    HorizontalOptions="End">
+
+                    <Button
+                        Text="✕"
+                        FontSize="19"
+                        FontAttributes="Bold"
+                        TextColor="Black"
+                        BackgroundColor="Transparent"
+                        BorderWidth="0"
+                        Padding="0"
+                        WidthRequest="38"
+                        HeightRequest="38"
+                        Clicked="OnCloseClicked" />
+
+                </Border>
+
+            </Grid>
+
+
+            <!-- ================================================= -->
+            <!-- WHATSAPP + CALL -->
+            <!-- ================================================= -->
+
+            <Grid Margin="0,10,0,0"
+                ColumnDefinitions="*,*"
+                ColumnSpacing="18">
+
+                <!-- ================================================= -->
+                <!-- WHATSAPP CARD -->
+                <!-- ================================================= -->
+
+                <Border
+                    Grid.Column="0"
+                 HeightRequest="150"
+                    WidthRequest="150"
+                    BackgroundColor="#F7F0E8"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 15"
+                    Padding="10">
+
+                    <Border.GestureRecognizers>
+
+                        <TapGestureRecognizer
+                            Tapped="OnWhatsAppClicked" />
+
+                    </Border.GestureRecognizers>
+
+                    <VerticalStackLayout
+                        Spacing="9"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+
+                        <!-- WHATSAPP IMAGE -->
+
+                        <Image
+                            Source="whatsapppng.png"
+                            WidthRequest="25"
+                            HeightRequest="25"
+                            Aspect="AspectFit" />
+
+                        <!-- TITLE -->
+
+                        <Label
+                            Text="Chat with us"
+                            FontSize="13"
+                            FontAttributes="Bold"
+                            TextColor="Black"
+                            HorizontalTextAlignment="Center" />
+                        <Label x:Name="whatsappNo"
+      Text=""
+      FontSize="13"
+      FontAttributes="Bold"
+      TextColor="Blue"
+      HorizontalTextAlignment="Center" >
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnDeviceIdTapped" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <!-- TIME -->
+
+                        <Label x:Name="whatsapp_avl_time"
+                            Text="5:30AM to 10PM"
+                            FontSize="13"
+                            TextColor="#999999"
+                            HorizontalTextAlignment="Center" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+
+                <!-- ================================================= -->
+                <!-- CALL CARD -->
+                <!-- ================================================= -->
+
+                <Border
+                    Grid.Column="1"
+                    HeightRequest="150"
+                    WidthRequest="150"
+                    BackgroundColor="#F7F0E8"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="10">
+
+                    <Border.GestureRecognizers>
+
+                        <TapGestureRecognizer
+                            Tapped="OnCallClicked" />
+
+                    </Border.GestureRecognizers>
+
+                    <VerticalStackLayout
+                        Spacing="9"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+
+                        <!-- PHONE IMAGE -->
+
+                        <Image
+                            Source="phonepng.png"
+                            WidthRequest="25"
+                            HeightRequest="25"
+                            Aspect="AspectFit" />
+
+                        <!-- TITLE -->
+
+                        <Label
+                            Text="Call us"
+                            FontSize="13"
+                            FontAttributes="Bold"
+                            TextColor="Black"
+                            HorizontalTextAlignment="Center" />
+                        <Label x:Name="mobileNo"
+Text=""
+FontSize="13"
+FontAttributes="Bold"
+TextColor="Blue"
+HorizontalTextAlignment="Center" />
+                        <!-- TIME -->
+
+                        <Label x:Name="Mobile_avl_time"
+                            Text="5:30AM to 10PM"
+                            FontSize="13"
+                            TextColor="#999999"
+                            HorizontalTextAlignment="Center" 
+                            />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </Grid>
+
+
+            <!-- ================================================= -->
+            <!-- FAQ -->
+            <!-- ================================================= -->
+
+            <Grid
+                ColumnDefinitions="*,Auto"
+                Padding="0,5">
+
+                <Grid.GestureRecognizers>
+
+                    <TapGestureRecognizer
+                        Tapped="OnFAQClicked" />
+
+                </Grid.GestureRecognizers>
+
+
+                <!-- FAQ TEXT -->
+
+                <Label
+                    Grid.Column="0"
+                    Text="Know More - FAQ's"
+                    FontSize="16"
+                    TextColor="Black"
+                    TextDecorations="Underline"
+                    VerticalOptions="Center" />
+
+
+                <!-- RIGHT ARROW -->
+
+                <Label
+                    Grid.Column="1"
+                    Text="›"
+                    FontSize="30"
+                    FontAttributes="Bold"
+                    TextColor="Black"
+                    VerticalOptions="Center"
+                    HorizontalOptions="End" />
+
+            </Grid>
+
+        </VerticalStackLayout>
+
+    </Border>
+
+</ContentView>

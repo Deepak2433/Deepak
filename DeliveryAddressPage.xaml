@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMVVMDEMO.Pages.AccountPages.DeliveryAddressPage"
+    xmlns:controls="clr-namespace:MauiAppMVVMDEMO.Pages.Common.Controls"
+    Title="DeliveryAddressPage"
+    Shell.TabBarIsVisible="False"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
+
+    <ScrollView>
+        <Grid
+            RowDefinitions="Auto,Auto,Auto"
+            Margin="20,10,20,20"
+            RowSpacing="22">
+
+            <!-- HEADER AND ADDRESS -->
+
+            <Grid RowDefinitions="Auto,Auto,Auto">
+
+                <controls:UniversalBackButton
+                    HorizontalOptions="Start" />
+
+                <Grid Grid.Row="1" Margin="10,15,0,0">
+                    <Label
+                        Text="Delivery Address"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                </Grid>
+
+                <Border
+                    Grid.Row="2"
+                    Margin="12,0,0,0"
+                    Stroke="{AppThemeBinding Light=#E2E2E2, Dark=#444444}"
+                    StrokeShape="RoundRectangle 15"
+                    BackgroundColor="{AppThemeBinding Light=#F6F6F6, Dark=#242424}"
+                    Padding="18">
+
+                    <Grid> 
+
+                    <VerticalStackLayout Spacing="5">
+
+                        <Label
+                            x:Name="AddressLabel"
+                            Text="VJA"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                        <Label
+                            x:Name="AddressLine1Label"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                        <Label
+                            x:Name="AddressLine2Label"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                    </VerticalStackLayout>
+                        <!-- Edit icon at top-right -->
+                        <Image
+            Source="compose.png"
+            WidthRequest="23"
+            HeightRequest="23"
+            HorizontalOptions="End"
+            VerticalOptions="Start">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer
+                    Tapped="OnEditHouseAddressTapped" />
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- DELIVERY INSTRUCTIONS -->
+
+            <Grid Grid.Row="1" RowDefinitions="Auto,Auto" RowSpacing="16">
+
+                <Label
+                    Text="Delivery Instructions"
+                    FontAttributes="Bold"
+                    FontSize="20"
+                    Margin="10,0,0,0"
+                    TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                <Grid
+                    Grid.Row="1"
+                    ColumnDefinitions="*,*"
+                    RowDefinitions="Auto,Auto,Auto"
+                    ColumnSpacing="12"
+                    RowSpacing="12">
+
+                    <!-- PET AT HOME -->
+
+                    <Border
+                        x:Name="PetAtHomeCard"
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        HeightRequest="135"
+                        Padding="10"
+                        Stroke="#D0D0D0"
+                        StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}"
+                        StrokeShape="RoundRectangle 15">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnPetAtHomeTapped"/>
+                        </Border.GestureRecognizers>
+
+                        <Grid>
+                            <Border
+                                x:Name="PetAtHomeSelectedMark"
+                                WidthRequest="25"
+                                HeightRequest="25"
+                                HorizontalOptions="End"
+                                VerticalOptions="Start"
+                                BackgroundColor="#26965B"
+                                Stroke="#26965B"
+                                StrokeShape="RoundRectangle 13"
+                                IsVisible="False">
+
+                                <Label
+                                    Text="✓"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    FontSize="15"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"/>
+                            </Border>
+
+                            <VerticalStackLayout
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center"
+                                Spacing="9">
+
+                                <Image
+                                    Source="petathomer.png"
+                                    WidthRequest="42"
+                                    HeightRequest="42"/>
+
+                                <Label
+                                    Text="Pet At Home"
+                                    FontSize="13"
+                                    FontAttributes="Bold"
+                                    HorizontalTextAlignment="Center"
+                                    TextColor="{AppThemeBinding Light=#111111, Dark=White}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <!-- LEAVE AT DOOR -->
+
+                    <Border
+                        x:Name="LeaveAtDoorCard"
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        HeightRequest="135"
+                        Padding="10"
+                        Stroke="#D0D0D0"
+                        StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}"
+                        StrokeShape="RoundRectangle 15">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnLeaveAtDoorTapped"/>
+                        </Border.GestureRecognizers>
+
+                        <Grid>
+                            <Border
+                                x:Name="LeaveAtDoorSelectedMark"
+                                WidthRequest="25"
+                                HeightRequest="25"
+                                HorizontalOptions="End"
+                                VerticalOptions="Start"
+                                BackgroundColor="#26965B"
+                                Stroke="#26965B"
+                                StrokeShape="RoundRectangle 13"
+                                IsVisible="False">
+
+                                <Label
+                                    Text="✓"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    FontSize="15"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"/>
+                            </Border>
+
+                            <VerticalStackLayout
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center"
+                                Spacing="9">
+
+                                <Image
+                                    Source="doorstep.png"
+                                    WidthRequest="42"
+                                    HeightRequest="42"/>
+
+                                <Label
+                                    Text="Leave At Door"
+                                    FontSize="13"
+                                    FontAttributes="Bold"
+                                    HorizontalTextAlignment="Center"
+                                    TextColor="{AppThemeBinding Light=#111111, Dark=White}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <!-- PLACE IN BAG -->
+
+                    <Border
+                        x:Name="PlaceInBagCard"
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        HeightRequest="135"
+                        Padding="10"
+                        Stroke="#D0D0D0"
+                        StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}"
+                        StrokeShape="RoundRectangle 15">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnPlaceInBagTapped"/>
+                        </Border.GestureRecognizers>
+
+                        <Grid>
+                            <Border
+                                x:Name="PlaceInBagSelectedMark"
+                                WidthRequest="25"
+                                HeightRequest="25"
+                                HorizontalOptions="End"
+                                VerticalOptions="Start"
+                                BackgroundColor="#26965B"
+                                Stroke="#26965B"
+                                StrokeShape="RoundRectangle 13"
+                                IsVisible="False">
+
+                                <Label
+                                    Text="✓"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    FontSize="15"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"/>
+                            </Border>
+
+                            <VerticalStackLayout
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center"
+                                Spacing="9">
+
+                                <Image
+                                    Source="paperbag.png"
+                                    WidthRequest="42"
+                                    HeightRequest="42"/>
+
+                                <Label
+                                    Text="Place in Bag"
+                                    FontSize="13"
+                                    FontAttributes="Bold"
+                                    HorizontalTextAlignment="Center"
+                                    TextColor="{AppThemeBinding Light=#111111, Dark=White}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <!-- RING THE BELL -->
+
+                    <Border
+                        x:Name="RingBellCard"
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        HeightRequest="135"
+                        Padding="10"
+                        Stroke="#D0D0D0"
+                        StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}"
+                        StrokeShape="RoundRectangle 15">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnRingBellTapped"/>
+                        </Border.GestureRecognizers>
+
+                        <Grid>
+                            <Border
+                                x:Name="RingBellSelectedMark"
+                                WidthRequest="25"
+                                HeightRequest="25"
+                                HorizontalOptions="End"
+                                VerticalOptions="Start"
+                                BackgroundColor="#26965B"
+                                Stroke="#26965B"
+                                StrokeShape="RoundRectangle 13"
+                                IsVisible="False">
+
+                                <Label
+                                    Text="✓"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    FontSize="15"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"/>
+                            </Border>
+
+                            <VerticalStackLayout
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center"
+                                Spacing="9">
+
+                                <Image
+                                    Source="bell.png"
+                                    WidthRequest="42"
+                                    HeightRequest="42"/>
+
+                                <Label
+                                    Text="Ring the Bell"
+                                    FontSize="13"
+                                    FontAttributes="Bold"
+                                    HorizontalTextAlignment="Center"
+                                    TextColor="{AppThemeBinding Light=#111111, Dark=White}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <!-- LEAVE WITH SECURITY -->
+
+                    <Border
+                        x:Name="LeaveWithSecurityCard"
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        HeightRequest="135"
+                        Padding="10"
+                        Stroke="#D0D0D0"
+                        StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}"
+                        StrokeShape="RoundRectangle 15">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnLeaveWithSecurityTapped"/>
+                        </Border.GestureRecognizers>
+
+                        <Grid>
+                            <Border
+                                x:Name="LeaveWithSecuritySelectedMark"
+                                WidthRequest="25"
+                                HeightRequest="25"
+                                HorizontalOptions="End"
+                                VerticalOptions="Start"
+                                BackgroundColor="#26965B"
+                                Stroke="#26965B"
+                                StrokeShape="RoundRectangle 13"
+                                IsVisible="False">
+
+                                <Label
+                                    Text="✓"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    FontSize="15"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"/>
+                            </Border>
+
+                            <VerticalStackLayout
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center"
+                                Spacing="9">
+
+                                <Image
+                                    Source="police.png"
+                                    WidthRequest="42"
+                                    HeightRequest="42"/>
+
+                                <Label
+                                    Text="Leave with Security"
+                                    FontSize="12"
+                                    FontAttributes="Bold"
+                                    HorizontalTextAlignment="Center"
+                                    TextColor="{AppThemeBinding Light=#111111, Dark=White}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <!-- LEAVE ON SHOE RACK -->
+
+                    <Border
+                        x:Name="LeaveOnShoeRackCard"
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        HeightRequest="135"
+                        Padding="10"
+                        Stroke="#D0D0D0"
+                        StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}"
+                        StrokeShape="RoundRectangle 15">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnLeaveOnShoeRackTapped"/>
+                        </Border.GestureRecognizers>
+
+                        <Grid>
+                            <Border
+                                x:Name="LeaveOnShoeRackSelectedMark"
+                                WidthRequest="25"
+                                HeightRequest="25"
+                                HorizontalOptions="End"
+                                VerticalOptions="Start"
+                                BackgroundColor="#26965B"
+                                Stroke="#26965B"
+                                StrokeShape="RoundRectangle 13"
+                                IsVisible="False">
+
+                                <Label
+                                    Text="✓"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    FontSize="15"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"/>
+                            </Border>
+
+                            <VerticalStackLayout
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center"
+                                Spacing="9">
+
+                                <Image
+                                    Source="rack.png"
+                                    WidthRequest="42"
+                                    HeightRequest="42"/>
+
+                                <Label
+                                    Text="Leave on Shoe Rack"
+                                    FontSize="12"
+                                    FontAttributes="Bold"
+                                    HorizontalTextAlignment="Center"
+                                    TextColor="{AppThemeBinding Light=#111111, Dark=White}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                </Grid>
+            </Grid>
+
+            <!-- UPDATE ADDRESS BUTTON -->
+
+            <Button
+                Grid.Row="2"
+                Text="Update Location"
+                FontAttributes="Bold"
+                FontSize="18"
+                HeightRequest="52"
+                BackgroundColor="{AppThemeBinding Light=Black, Dark=White}"
+                TextColor="{AppThemeBinding Light=White, Dark=Black}"
+                Clicked="OnUpdateAddressClicked"/>
+
+        </Grid>
+    </ScrollView>
+</ContentPage>

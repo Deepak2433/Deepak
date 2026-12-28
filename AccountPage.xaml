@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppMVVMDEMO.Pages.AccountPages.AccountPage"
+             Title="AccountPage"
+            
+             Shell.NavBarIsVisible="False">
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+            <Grid ColumnDefinitions="*,Auto,Auto" Padding="30,0,20,20" ColumnSpacing="10">
+                <Label Text="My Account"
+                       FontSize="20" 
+                       FontAttributes="Bold"/>
+                <Image Source="support.png" 
+                    Grid.Column="1"
+                       HeightRequest="25"
+                       WidthRequest="25">
+
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnmTapped"/>
+                    </Image.GestureRecognizers>
+                   
+                </Image>
+                
+                
+                <Image
+              Grid.Column="2"
+                    Source="settings.png"
+    WidthRequest="25"
+    HeightRequest="25"
+    HorizontalOptions="End">
+
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer
+            Tapped="SettingsButton_Clicked"/>
+                    </Image.GestureRecognizers>
+
+                </Image>
+
+            </Grid>
+
+            <Border 
+                Margin="20,0,20,20"
+                Padding="10,5,10,10"
+               
+                Stroke="LightSkyBlue"
+                BackgroundColor="PowderBlue"
+                StrokeShape="RoundRectangle 20">
+                <VerticalStackLayout Padding="10" Spacing="10">
+                <Grid ColumnDefinitions="*,Auto">
+                    
+                        <Label  x:Name="UsernameLabel"
+                            Text="" 
+                              FontSize="20"
+                               FontAttributes="Bold"/>
+                        <Image
+                        Grid.Column="1"
+                        Source="compose.png"
+                        WidthRequest="25"
+                        HeightRequest="25"
+                        HorizontalOptions="Center"
+                          VerticalOptions="Center">
+
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer
+                            Tapped="ComposeImage_Tapped"/>
+                            </Image.GestureRecognizers>
+
+                        </Image>
+
+
+                    </Grid>
+                    <Label
+                     x:Name="MobileNumberLabel"   
+           
+            Margin="0,5,0,0"
+            FontSize="15"
+            FontAttributes="Bold"
+            TextColor="DarkBlue"/>
+
+                    
+
+                </VerticalStackLayout>
+                
+            </Border>
+
+            <Frame
+    Margin="20,0,20,8"
+    Padding="10"
+    CornerRadius="15"
+    BackgroundColor="#F6F6F6"
+    HasShadow="False">
+
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="Subscribed_Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="Auto,*,Auto">
+
+                    <!-- Left Icon -->
+                    <Image
+            Source="subscriptionmodel.png"
+            WidthRequest="20"
+            HeightRequest="20"
+            VerticalOptions="Center"/>
+
+                    <!-- Text -->
+                    <Label
+            Grid.Column="1"
+            Margin="15,0"
+            Text="My Subscriptions"
+            FontAttributes="Bold"
+            FontSize="15"
+            VerticalOptions="Center"/>
+
+                    <!-- Arrow -->
+                    <Image
+            Grid.Column="2"
+            Source="right.png"
+            WidthRequest="35"
+            HeightRequest="35"
+            VerticalOptions="Center"/>
+
+                </Grid>
+
+            </Frame>
+
+            <Frame
+    Margin="20,0,20,8"
+    Padding="10"
+    CornerRadius="15"
+    BackgroundColor="#F6F6F6"
+    HasShadow="False">
+
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="Delievery_Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="Auto,*,Auto">
+
+                    <!-- Left Icon -->
+                    <Image
+            Source="location.png"
+            WidthRequest="20"
+            HeightRequest="20"
+            VerticalOptions="Center"/>
+
+                    <!-- Text -->
+                    <Label
+            Grid.Column="1"
+            Margin="15,0"
+            Text="Delivery Address"
+            FontSize="15"
+            FontAttributes="Bold"
+            VerticalOptions="Center"/>
+
+                    <!-- Arrow -->
+                    <Image
+            Grid.Column="2"
+            Source="right.png"
+            WidthRequest="35"
+            HeightRequest="35"
+            VerticalOptions="Center"/>
+
+                </Grid>
+
+            </Frame>
+
+            <Frame
+    Margin="20,0,20,8"
+    Padding="10"
+    CornerRadius="15"
+    BackgroundColor="#F6F6F6"
+    HasShadow="False">
+
+
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="Pause_Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="Auto,*,Auto">
+
+                    <!-- Left Icon -->
+                    <Image
+            Source="pausebutton.png"
+            WidthRequest="20"
+            HeightRequest="20"
+            VerticalOptions="Center"/>
+
+                    <!-- Text -->
+                    <Label
+            Grid.Column="1"
+            Margin="15,0"
+            Text="Pause Deliveries"
+            FontSize="15"
+            FontAttributes="Bold"
+            VerticalOptions="Center"/>
+
+                    <!-- Arrow -->
+                    <Image
+            Grid.Column="2"
+            Source="right.png"
+            WidthRequest="35"
+            HeightRequest="35"
+            VerticalOptions="Center"/>
+
+                </Grid>
+
+            </Frame>
+
+            <Frame
+    Margin="20,0,20,8"
+    Padding="10"
+    CornerRadius="15"
+    BackgroundColor="#F6F6F6"
+    HasShadow="False">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="Order_Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="Auto,*,Auto">
+
+                    <!-- Left Icon -->
+                    
+            <Image Source="requisition.png" 
+
+            WidthRequest="20"
+            HeightRequest="20"
+            VerticalOptions="Center"/>
+
+                    <!-- Text -->
+                    <Label
+            Grid.Column="1"
+            Margin="15,0"
+            Text="Order History"
+            FontSize="15"
+            FontAttributes="Bold"
+            VerticalOptions="Center"/>
+
+                    <!-- Arrow -->
+                    <Image
+            Grid.Column="2"
+            Source="right.png"
+            WidthRequest="35"
+            HeightRequest="35"
+            VerticalOptions="Center"/>
+
+                </Grid>
+
+            </Frame>
+
+            <Frame
+    Margin="20,0,20,8"
+    Padding="10"
+    CornerRadius="15"
+    BackgroundColor="#F6F6F6"
+    HasShadow="False">
+
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="Transcation_Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="Auto,*,Auto">
+
+                    <!-- Left Icon -->
+                    <Image
+            Source="digitalwallet.png"
+            WidthRequest="20"
+            HeightRequest="20"
+            VerticalOptions="Center"/>
+
+                    <!-- Text -->
+                    <Label
+            Grid.Column="1"
+            Margin="15,0"
+            Text="Transaction History"
+            FontSize="15"
+            FontAttributes="Bold"
+            VerticalOptions="Center"/>
+
+                    <!-- Arrow -->
+                    <Image
+            Grid.Column="2"
+            Source="right.png"
+            WidthRequest="35"
+            HeightRequest="35"
+            VerticalOptions="Center"/>
+
+                </Grid>
+
+            </Frame>
+
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

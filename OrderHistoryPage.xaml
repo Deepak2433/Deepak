@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppMVVMDEMO.Pages.OrderHistoryPage"
+             xmlns:controls="clr-namespace:MauiAppMVVMDEMO.Pages.Common.Controls"
+             Title="OrderHistoryPage" 
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False">
+    <RefreshView x:Name="OrderHistoryRefreshView" Refreshing="OnOrderHistoryRefreshing">
+        <ScrollView>
+            <VerticalStackLayout>
+                <controls:UniversalBackButton
+                      HorizontalOptions="Start" />
+                <Grid  ColumnDefinitions="Auto,*,Auto" Margin="20,0,0,0">
+                    <Label Text="Order History" FontAttributes="Bold" 
+                   FontSize="20"/>
+                    <Grid Grid.Column="2">
+                        <Image Margin="0,0,20,0" Source="threedot.png" WidthRequest="20"
+                       HeightRequest="20"/>
+                    </Grid>
+                </Grid>
+
+                <VerticalStackLayout x:Name="OrderContainer"
+                                 Margin="0,10,0,0"
+                                 Spacing="10" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>
