@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../FreshFarm.Database/FreshFarm.Database.csproj" Id="53eb2f2b-714a-4bfd-8a2d-667f21caa3ee" />
+  <Project Path="MauiAppMVVMDEMO.csproj">
+    <Deploy />
+  </Project>
+</Solution>

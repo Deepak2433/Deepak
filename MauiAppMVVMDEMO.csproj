@@ -1,0 +1,466 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	 <PropertyGroup>
+		<!-- ============================= -->
+		<!-- TARGET FRAMEWORKS -->
+		<!-- ============================= -->
+
+		<TargetFrameworks>
+			net10.0-android;
+			net10.0-ios;
+			net10.0-maccatalyst;
+			net10.0-windows10.0.19041.0
+		</TargetFrameworks>
+
+
+		 <AndroidEnableMarshalMethods>false</AndroidEnableMarshalMethods>
+
+		<!-- ============================= -->
+		<!-- GENERAL PROJECT SETTINGS -->
+		<!-- ============================= -->
+
+		<OutputType>Exe</OutputType>
+
+		<RootNamespace>MauiAppMVVMDEMO</RootNamespace>
+
+		<UseMaui>true</UseMaui>
+
+		<SingleProject>true</SingleProject>
+
+		<ImplicitUsings>enable</ImplicitUsings>
+
+		<Nullable>enable</Nullable>
+
+
+		<!-- ============================= -->
+		<!-- MAUI VERSION -->
+		<!-- IMPORTANT FIX -->
+		<!-- ============================= -->
+
+		<MauiVersion>10.0.60</MauiVersion>
+
+
+		<!-- ============================= -->
+		<!-- XAML SOURCE GENERATION -->
+		<!-- ============================= -->
+
+		<MauiXamlInflator>SourceGen</MauiXamlInflator>
+
+
+		<!-- ============================= -->
+		<!-- APPLICATION -->
+		<!-- ============================= -->
+
+		<ApplicationTitle>Fresh Farm Milk</ApplicationTitle>
+
+		<ApplicationId>com.companyname.mauiappmvvmdemo</ApplicationId>
+
+
+		<!-- ============================= -->
+		<!-- VERSION -->
+		<!-- ============================= -->
+
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+
+		<ApplicationVersion>1</ApplicationVersion>
+
+
+		<!-- ============================= -->
+		<!-- WINDOWS -->
+		<!-- ============================= -->
+
+		<WindowsPackageType>None</WindowsPackageType>
+
+
+		<!-- ============================= -->
+		<!-- SUPPORTED PLATFORM VERSIONS -->
+		<!-- ============================= -->
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
+			15.0
+		</SupportedOSPlatformVersion>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">
+			15.0
+		</SupportedOSPlatformVersion>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+			21.0
+		</SupportedOSPlatformVersion>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
+			10.0.17763.0
+		</SupportedOSPlatformVersion>
+
+
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
+			10.0.17763.0
+		</TargetPlatformMinVersion>
+
+
+		<!-- ============================= -->
+		<!-- USER SECRETS -->
+		<!-- ============================= -->
+
+		<UserSecretsId>
+			68204d01-b585-4056-a840-cd9036b694d3
+		</UserSecretsId>
+
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		<PublishTrimmed>false</PublishTrimmed>
+		<TrimMode>copy</TrimMode>
+		<AndroidLinkMode>None</AndroidLinkMode>
+	</PropertyGroup>
+
+
+	<!-- ====================================================== -->
+	<!-- MAUI RESOURCES -->
+	<!-- ====================================================== -->
+
+	<ItemGroup>
+
+		<!-- App Icon -->
+
+		<MauiIcon Include="Resources\Splash\milks.svg" />
+
+
+		<!-- Splash Screen -->
+
+		<MauiSplashScreen Include="Resources\Splash\milks.svg" Color="#FFFFFF" BaseSize="256,256" />
+
+
+		<!-- Images -->
+
+		<MauiImage Include="Resources\Images\*" />
+
+		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
+
+
+		<!-- Fonts -->
+
+		<MauiFont Include="Resources\Fonts\ARIAL.TTF" Alias="ArialRegular" />
+
+		<MauiFont Include="Resources\Fonts\ARIALBD.TTF" Alias="ArialBold" />
+
+		<MauiFont Include="Resources\Fonts\ARIALBI.TTF" Alias="ArialBoldItalic" />
+
+		<MauiFont Include="Resources\Fonts\ARIALI.TTF" Alias="ArialItalic" />
+
+
+		<!-- Raw Assets -->
+
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+
+	</ItemGroup>
+
+
+	<!-- ====================================================== -->
+	<!-- NUGET PACKAGES -->
+	<!-- ====================================================== -->
+
+	<ItemGroup>
+
+		<!-- CommunityToolkit MVVM -->
+
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+
+
+		<!-- CommunityToolkit MAUI -->
+		<!-- Required for Popup -->
+
+		<PackageReference Include="CommunityToolkit.Maui" Version="15.0.0" />
+
+		
+
+
+		<!-- Microsoft Extensions -->
+
+		<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.0" />
+
+
+		<!-- MAUI Controls -->
+		<!-- Uses MauiVersion = 10.0.60 -->
+
+		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.110" />
+
+		<PackageReference Include="Microsoft.Maui.Controls.Maps" Version="$(MauiVersion)" />
+		<!-- Debug Logging -->
+
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+		
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		
+	<PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.4" />
+		
+	<PackageReference Include="ZXing.Net.Maui.Controls" Version="0.10.4" />
+
+	</ItemGroup>
+
+
+	<!-- ====================================================== -->
+	<!-- CODE-BEHIND DEPENDENCIES -->
+	<!-- ====================================================== -->
+
+	<ItemGroup>
+
+		<Compile Update="Pages\HomePages\DashboardPage.xaml.cs">
+			<DependentUpon>DashboardPage.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Update="Pages\HomePages\MainPage.xaml.cs">
+			<DependentUpon>MainPage.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Update="Pages\ProductPages\SubscriptionPage.xaml.cs">
+		  <DependentUpon>SubscriptionPage.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Update="TestTail\TailscaleTestPage.xaml.cs">
+		  <DependentUpon>TailscaleTestPage.xaml</DependentUpon>
+		</Compile>
+
+	</ItemGroup>
+
+
+	<!-- ====================================================== -->
+	<!-- XAML FILES -->
+	<!-- ====================================================== -->
+
+	<ItemGroup>
+
+		<MauiXaml Update="AdminPages\AddProductPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="AdminPages\AddUserPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="AdminPages\AdminDashboardPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="AdminPages\AdminProductsPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="AdminPages\AdminUsersPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="AdminPages\EditProductPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="AdminPages\EditUserPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="AdminPages\OrdersPages\AdminEditOrderPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="AdminPages\OrdersPages\AdminOrderDetailsPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="AdminPages\OrdersPages\AdminOrdersPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="AdminPages\SubscriptionPages\AdminManageSubscriptionPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="AdminPages\SubscriptionPages\AdminSubscriptionsPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\AccountPages\AccountPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\AccountPages\ChangePasswordPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\AccountPages\CustomerSupport.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\AccountPages\DeliveryLocationPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\AccountPages\EditHouseAddressPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\AccountPages\RefundReplacementPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\CalendarPages\CalendarPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\Common\Controls\UniversalBackButton.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\HomePages\DashboardPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\AccountPages\DeliveryAddressPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\HomePages\HomePage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\LoginPages\LoginPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\LoginPages\LogoutPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\HomePages\MainPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\AccountPages\MyOrdersPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\AccountPages\MySubscriptionsPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\AccountPages\OrderHistoryPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\AccountPages\PauseDeliveriesPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\OfflinePopup.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\ProductPages\ProductDetailsPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\ProductPages\ProductDynamicPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\ProductPages\ProductsPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\AccountPages\ProfileDetailsPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\ProductPages\SubscriptionPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\QRScannerPages\MilkPacketDetailsPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\QRScannerPages\QRScannerPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\SplashPages\Splash.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="Pages\AccountPages\TranscationHistoryPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+		<MauiXaml Update="TestTail\TailscaleTestPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\FreshFarm.Database\FreshFarm.Database.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Reference Include="GM_DBConn_Helper">
+	    <HintPath>GM_DBConn_Helper.dll</HintPath>
+	  </Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Pages\DatabaseTest\" />
+	</ItemGroup>
+
+
+	<!-- ====================================================== -->
+	<!-- ANDROID RELEASE SIGNING -->
+	<!-- ====================================================== -->
+
+	<PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(Configuration)' == 'Release'">
+
+		<AndroidKeyStore>true</AndroidKeyStore>
+
+		<AndroidSigningKeyStore>key.keystore</AndroidSigningKeyStore>
+
+		<AndroidSigningStorePass>123456</AndroidSigningStorePass>
+
+		<AndroidSigningKeyAlias>MauiAlias</AndroidSigningKeyAlias>
+
+		<AndroidSigningKeyPass>123456</AndroidSigningKeyPass>
+
+	</PropertyGroup>
+
+
+	<!-- ====================================================== -->
+	<!-- AOT -->
+	<!-- ====================================================== -->
+
+	<PropertyGroup>
+
+		<RunAOTCompilation>false</RunAOTCompilation>
+
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+
+		<DebugSymbols>true</DebugSymbols>
+
+		<DebugType>portable</DebugType>
+
+		<AndroidIncludeDebugSymbols>true</AndroidIncludeDebugSymbols>
+
+	</PropertyGroup>
+
+	<!-- ====================================================== -->
+	<!-- WINDOWS DEBUGGING -->
+	<!-- ====================================================== -->
+
+	<PropertyGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' and '$(TargetFramework)' == 'net10.0-windows10.0.19041.0'">
+
+		<!-- Do not break inside generated WinUI App.g.i.cs -->
+		<DefineConstants>
+			$(DefineConstants);DISABLE_XAML_GENERATED_BREAK_ON_UNHANDLED_EXCEPTION
+		</DefineConstants>
+
+	</PropertyGroup>
+
+</Project>
