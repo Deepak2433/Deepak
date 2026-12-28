@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppMVVMDEMO.Pages.LoginPage"
+             Padding="20"
+             BackgroundColor="White">
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             VerticalOptions="Center"
+                             Spacing="20">
+            <Image Source="useravator.png"
+                   Aspect="AspectFill"
+                   HeightRequest="100"
+                   WidthRequest="100"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,20" />
+            <Label Text="WELCOME"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"
+                   TextColor="#333"
+                   FontAttributes="Bold"
+                   
+                   FontSize="14" />
+            <!--<Label Text="Select Role"
+                   FontSize="14"
+                   TextColor="#333" />
+            <Border Stroke="#ddd"
+                    StrokeThickness="1"
+                    Background="White"
+                    StrokeShape="RoundRectangle 10">
+                <Picker x:Name="RolePicker"
+                        Title="Choose your role"
+                        FontSize="16"
+                        TextColor="#333"
+                        Visual="None"
+                        BackgroundColor="Transparent"
+                        Margin="10,0">
+                    <Picker.Items>
+                        <x:String>Customer</x:String>
+                        <x:String>Dealer</x:String>
+                        <x:String>Admin</x:String>
+                        <x:String>Delivery Agent</x:String>
+                    </Picker.Items>
+                </Picker>
+            </Border>-->
+            <Label Text="UserName"
+                   FontSize="14"
+                   TextColor="#333" />
+            <Border Stroke="#ddd"
+                    StrokeThickness="1"
+                    Background="White"
+                    StrokeShape="RoundRectangle 10">
+                <Entry x:Name="UsernameEntry"
+                       Placeholder="Enter Your UserName"
+                       FontSize="16"
+                       TextColor="#333"
+                       Visual="None"
+                       BackgroundColor="Transparent"
+                       PlaceholderColor="#aaa"
+                       Margin="10,0" />
+            </Border>
+            <Label Text="Password"
+                   FontSize="14"
+                   TextColor="#333" />
+            <Border Stroke="#ddd"
+                    StrokeThickness="1"
+                    Background="White"
+                    StrokeShape="RoundRectangle 10">
+                <Entry x:Name="PasswordEntry"
+                       Placeholder="Enter Your Password"
+                       FontSize="16"
+                       IsPassword="True"
+                       TextColor="#333"
+                       Visual="None"
+                       BackgroundColor="Transparent"
+                       PlaceholderColor="#aaa"
+                       Margin="10,0" />
+            </Border>
+            <Button Text="Login"
+                    FontSize="18"
+                    BackgroundColor="#007AFF"
+                    TextColor="White"
+                    CornerRadius="0"
+                    HeightRequest="50"
+                    Clicked="OnLoginButtonClicked" />
+            <Label Text="Version 1.4.0"
+                   HorizontalOptions="Center"
+                   VerticalOptions="End"
+                   Margin="0,50,0,10"
+                   TextColor="Gray" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

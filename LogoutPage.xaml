@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMVVMDEMO.Pages.LogoutPage"
+    NavigationPage.HasNavigationBar="True"
+    BackgroundColor="White"
+    Shell.TabBarIsVisible="False">
+
+    <VerticalStackLayout Padding="20,0,20,20"
+                         Spacing="20">
+
+        <!-- Header -->
+        <Grid ColumnDefinitions="40,*">
+
+            <!-- Back Button -->
+           
+
+            <Label
+                Grid.ColumnSpan="2"
+                Text="Account Settings"
+                FontSize="20"
+                FontAttributes="Bold"
+                HorizontalOptions="Start"
+                VerticalOptions="Start"/>
+
+        </Grid>
+
+        <!-- Notification -->
+        <Frame
+            CornerRadius="15"
+            HasShadow="False"
+            BackgroundColor="#F6F6F6"
+            Padding="15">
+
+            <Grid ColumnDefinitions="Auto,*,Auto">
+
+                <Border
+                 WidthRequest="20"
+                 HeightRequest="20"
+                  BackgroundColor="Transparent"
+                   StrokeThickness="0">
+
+                    <Image
+                     Source="notification.png"
+                     Aspect="AspectFit"/>
+                </Border>
+
+                <Label
+                    Grid.Column="1"
+                    Margin="15,0"
+                    Text="Notification Preferences"
+                    FontSize="15"
+                    FontAttributes="Bold"
+                    VerticalOptions="Center"/>
+
+                <Image
+                    Grid.Column="2"
+                    Source="right.png"
+                    WidthRequest="25"
+                    HeightRequest="25"/>
+
+            </Grid>
+
+        </Frame>
+
+        <!-- Change Password -->
+
+        <Frame
+    CornerRadius="15"
+    HasShadow="False"
+    BackgroundColor="#F6F6F6"
+    Padding="15"
+    Margin="0,-10,0,0">
+
+            <Frame.GestureRecognizers>
+                <TapGestureRecognizer
+            Tapped="ChangePassword_Tapped"/>
+            </Frame.GestureRecognizers>
+
+            <Grid ColumnDefinitions="Auto,*,Auto">
+
+                <Border
+            WidthRequest="20"
+            HeightRequest="20"
+            BackgroundColor="Transparent"
+            StrokeThickness="0">
+
+                    <Image
+                Source="password.png"
+                Aspect="AspectFit"/>
+
+                </Border>
+
+                <Label
+            Grid.Column="1"
+            Margin="15,0"
+            Text="Change Password"
+            FontSize="15"
+            FontAttributes="Bold"
+            VerticalOptions="Center"/>
+
+                <Image
+            Grid.Column="2"
+            Source="right.png"
+            WidthRequest="25"
+            HeightRequest="25"/>
+
+            </Grid>
+
+        </Frame>
+
+
+        <!-- Logout -->
+        <Frame
+            CornerRadius="15"
+            HasShadow="False"
+            BackgroundColor="#F6F6F6"
+            Padding="15"
+            Margin="0,-10,0,0">
+
+            <Frame.GestureRecognizers>
+                <TapGestureRecognizer Tapped="Logout_Tapped"/>
+            </Frame.GestureRecognizers>
+
+            <Grid ColumnDefinitions="Auto,*,Auto">
+
+                <Image
+             Source="exit.png"
+              WidthRequest="20"
+              HeightRequest="20"
+              Aspect="AspectFit"
+              HorizontalOptions="Center"
+             VerticalOptions="Center">
+
+                   
+
+                </Image>
+
+                <Label
+                    Grid.Column="1"
+                    Margin="15,0"
+                    Text="Logout"
+                    FontSize="15"
+                    FontAttributes="Bold"
+                    VerticalOptions="Center"/>
+
+                <Image
+                    Grid.Column="2"
+                    Source="right.png"
+                   BackgroundColor="Transparent"
+                    WidthRequest="25"
+                    HeightRequest="25"
+                    />
+
+            </Grid>
+
+        </Frame>
+
+    </VerticalStackLayout>
+
+</ContentPage>
