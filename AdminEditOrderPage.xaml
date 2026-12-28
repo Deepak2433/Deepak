@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMVVMDEMO.AdminPages.OrderPages.AdminEditOrderPage">
+
+    <Grid BackgroundColor="#F4F7FB"
+          Padding="18"
+          RowDefinitions="Auto,Auto,Auto,*,Auto"
+          RowSpacing="14">
+
+        <!-- Header -->
+        <Grid Grid.Row="0"
+              ColumnDefinitions="Auto,*,Auto"
+              ColumnSpacing="10">
+
+            <Button Text="‹"
+                    FontSize="27"
+                    TextColor="#172B4D"
+                    BackgroundColor="White"
+                    WidthRequest="44"
+                    HeightRequest="44"
+                    CornerRadius="12"
+                    Clicked="OnBackClicked"/>
+
+            <VerticalStackLayout Grid.Column="1"
+                                 VerticalOptions="Center"
+                                 Spacing="2">
+                <Label Text="Edit Order"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#172B4D"/>
+                <Label x:Name="OrderNumberLabel"
+                       Text="Order #"
+                       FontSize="12"
+                       TextColor="#718096"/>
+            </VerticalStackLayout>
+
+            <Button Grid.Column="2"
+                    Text="Refresh"
+                    FontSize="12"
+                    TextColor="#1769AA"
+                    BackgroundColor="#E6F2FC"
+                    CornerRadius="10"
+                    Clicked="OnRefreshClicked"/>
+        </Grid>
+
+        <!-- Order information -->
+        <Border Grid.Row="1"
+                BackgroundColor="White"
+                Stroke="#E3EAF2"
+                StrokeThickness="1"
+                Padding="14"
+                StrokeShape="RoundRectangle 14">
+
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="12"
+                  RowSpacing="10">
+
+                <VerticalStackLayout Spacing="3">
+                    <Label Text="Delivery Date"
+                           FontSize="11"
+                           TextColor="#718096"/>
+                    <Label x:Name="DeliveryDateLabel"
+                           Text="--"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#172B4D"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1"
+                                     Spacing="3">
+                    <Label Text="Order Status"
+                           FontSize="11"
+                           TextColor="#718096"/>
+                    <Label x:Name="OrderStatusLabel"
+                           Text="--"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#1769AA"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="1"
+                                     Grid.ColumnSpan="2"
+                                     Spacing="3">
+                    <Label Text="Customer"
+                           FontSize="11"
+                           TextColor="#718096"/>
+                    <Label x:Name="CustomerNameLabel"
+                           Text="--"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#172B4D"/>
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- Add product -->
+        <Border Grid.Row="2"
+                BackgroundColor="White"
+                Stroke="#E3EAF2"
+                StrokeThickness="1"
+                Padding="14"
+                StrokeShape="RoundRectangle 14">
+
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Add Product"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="#172B4D"/>
+
+                <Picker x:Name="ProductPicker"
+                        Title="Select a product"
+                        ItemDisplayBinding="{Binding ProductName}"
+                        TextColor="#172B4D"
+                        BackgroundColor="#F4F7FB"/>
+
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="10">
+
+                    <Entry x:Name="NewQuantityEntry"
+                           Placeholder="Quantity"
+                           Keyboard="Numeric"
+                           Text="1"
+                           BackgroundColor="#F4F7FB"
+                           TextColor="#172B4D"/>
+
+                    <Button Grid.Column="1"
+                            Text="+ Add"
+                            BackgroundColor="#1769AA"
+                            TextColor="White"
+                            CornerRadius="10"
+                            Clicked="OnAddProductClicked"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Existing order items -->
+        <Grid Grid.Row="3"
+              RowDefinitions="Auto,*"
+              RowSpacing="10">
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Order Items"
+                       FontSize="17"
+                       FontAttributes="Bold"
+                       TextColor="#172B4D"/>
+
+                <Label x:Name="ItemCountLabel"
+                       Grid.Column="1"
+                       Text="0 Items"
+                       FontSize="12"
+                       TextColor="#718096"
+                       VerticalOptions="Center"/>
+            </Grid>
+
+            <CollectionView x:Name="OrderItemsCollection"
+                            Grid.Row="1"
+                            ItemsSource="{Binding OrderItems}"
+                            SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="20"
+                                         Spacing="8"
+                                         HorizontalOptions="Center"
+                                         VerticalOptions="Center">
+                        <Label Text="No products in this order"
+                               FontSize="14"
+                               TextColor="#718096"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="White"
+                                Stroke="#E3EAF2"
+                                StrokeThickness="1"
+                                Padding="12"
+                                Margin="0,0,0,9"
+                                StrokeShape="RoundRectangle 12">
+
+                            <Grid ColumnDefinitions="*,Auto"
+                                  RowDefinitions="Auto,Auto,Auto"
+                                  ColumnSpacing="10"
+                                  RowSpacing="7">
+
+                                <VerticalStackLayout Spacing="3">
+                                    <Label Text="{Binding ProductName}"
+                                           FontSize="14"
+                                           FontAttributes="Bold"
+                                           TextColor="#172B4D"/>
+
+                                    <Label Text="{Binding DeliveryStatus}"
+                                           FontSize="11"
+                                           TextColor="#718096"/>
+
+                                    <Label Text="{Binding RateText}"
+                                           FontSize="12"
+                                           TextColor="#526579"/>
+                                </VerticalStackLayout>
+
+                                <Button Grid.Column="1"
+                                        Text="Remove"
+                                        FontSize="11"
+                                        TextColor="#D64545"
+                                        BackgroundColor="#FDECEC"
+                                        Padding="9,5"
+                                        CornerRadius="8"
+                                        Clicked="OnRemoveItemClicked"/>
+
+                                <Grid Grid.Row="1"
+                                      Grid.ColumnSpan="2"
+                                      ColumnDefinitions="Auto,100,*,Auto"
+                                      ColumnSpacing="8">
+
+                                    <Label Text="Qty"
+                                           FontSize="12"
+                                           TextColor="#526579"
+                                           VerticalOptions="Center"/>
+
+                                    <Entry Grid.Column="1"
+                                           Text="{Binding Quantity, Mode=TwoWay}"
+                                           Keyboard="Numeric"
+                                           FontSize="14"
+                                           HorizontalTextAlignment="Center"
+                                           BackgroundColor="#F4F7FB"
+                                           TextColor="#172B4D"
+                                           TextChanged="OnQuantityChanged"/>
+
+                                    <Label Grid.Column="2"
+                                           Text="Amount"
+                                           FontSize="12"
+                                           TextColor="#718096"
+                                           VerticalOptions="Center"
+                                           HorizontalOptions="End"/>
+
+                                    <Label Grid.Column="3"
+                                           Text="{Binding AmountText}"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#172B4D"
+                                           VerticalOptions="Center"/>
+                                </Grid>
+
+                                <Label Grid.Row="2"
+                                       Grid.ColumnSpan="2"
+                                       Text="{Binding ItemTypeText}"
+                                       FontSize="10"
+                                       TextColor="#8795A5"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <!-- Total and actions -->
+        <Border Grid.Row="4"
+                BackgroundColor="White"
+                Stroke="#E3EAF2"
+                StrokeThickness="1"
+                Padding="14"
+                StrokeShape="RoundRectangle 14">
+
+            <VerticalStackLayout Spacing="12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Updated Order Total"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#172B4D"
+                           VerticalOptions="Center"/>
+
+                    <Label x:Name="TotalAmountLabel"
+                           Grid.Column="1"
+                           Text="₹0.00"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#16834A"/>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="10">
+                    <Button Text="Discard"
+                            BackgroundColor="#EDF1F5"
+                            TextColor="#526579"
+                            CornerRadius="10"
+                            Clicked="OnBackClicked"/>
+
+                    <Button Grid.Column="1"
+                            x:Name="SaveButton"
+                            Text="Save Changes"
+                            BackgroundColor="#16834A"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="10"
+                            Clicked="OnSaveClicked"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <ActivityIndicator x:Name="LoadingIndicator"
+                           IsVisible="False"
+                           IsRunning="False"
+                           Color="#1769AA"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.RowSpan="5"/>
+    </Grid>
+</ContentView>

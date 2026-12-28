@@ -1,0 +1,553 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMVVMDEMO.AdminPages.OrderPages.AdminOrderDetailsPage"
+    BackgroundColor="#F5F7FA">
+
+    <Grid RowDefinitions="Auto,*"
+          Padding="22"
+          RowSpacing="18">
+
+        <!-- PAGE HEADER -->
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="12">
+
+            <VerticalStackLayout Spacing="5">
+
+                <Label Text="‹  Back to Orders"
+                       FontSize="13"
+                       TextColor="#2874B8">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBackClicked"/>
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <Label Text="Order Details"
+                       FontSize="25"
+                       FontAttributes="Bold"
+                       TextColor="#172B4D"/>
+
+                <Label Text="Review customer order and manage its status"
+                       FontSize="13"
+                       TextColor="#758196"/>
+
+            </VerticalStackLayout>
+
+            <Button Grid.Column="1"
+                    x:Name="RefreshButton"
+                    Text="↻"
+                    WidthRequest="42"
+                    HeightRequest="42"
+                    FontSize="22"
+                    BackgroundColor="White"
+                    TextColor="#344563"
+                    BorderColor="#E1E6EF"
+                    BorderWidth="1"
+                    CornerRadius="10"
+                    VerticalOptions="Center"
+                    Clicked="OnRefreshClicked"/>
+
+        </Grid>
+
+        <!-- SCROLLABLE CONTENT -->
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout Spacing="18">
+
+                <!-- ORDER SUMMARY HEADER -->
+                <Border BackgroundColor="White"
+                        Stroke="#E5EAF1"
+                        StrokeThickness="1"
+                        Padding="20"
+                        StrokeShape="RoundRectangle 12">
+
+                    <VerticalStackLayout Spacing="16">
+
+                        <Grid ColumnDefinitions="*,Auto"
+                              ColumnSpacing="10">
+
+                            <VerticalStackLayout Spacing="5">
+
+                                <Label Text="ORDER"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       TextColor="#8792A5"/>
+
+                                <Label x:Name="OrderIdLabel"
+                                       Text="#--------"
+                                       FontSize="23"
+                                       FontAttributes="Bold"
+                                       TextColor="#172B4D"/>
+
+                                <Label x:Name="OrderDateLabel"
+                                       Text="Created on --"
+                                       FontSize="12"
+                                       TextColor="#758196"/>
+
+                            </VerticalStackLayout>
+
+                            <Border Grid.Column="1"
+                                    x:Name="OrderStatusBorder"
+                                    BackgroundColor="#FFF2D8"
+                                    StrokeThickness="0"
+                                    Padding="13,7"
+                                    StrokeShape="RoundRectangle 20"
+                                    VerticalOptions="Start">
+
+                                <Label x:Name="OrderStatusLabel"
+                                       Text="Pending"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="#A66B00"/>
+
+                            </Border>
+
+                        </Grid>
+
+                        <BoxView HeightRequest="1"
+                                 Color="#EDF0F5"/>
+
+                        <!-- ACTION BUTTONS -->
+                        <FlexLayout Direction="Row"
+                                    Wrap="Wrap"
+                                    JustifyContent="Start"
+                                    AlignItems="Center">
+
+                            <Button x:Name="EditOrderButton"
+                                    Text="Edit Order"
+                                    FontSize="12"
+                                    FontAttributes="Bold"
+                                    TextColor="#2874B8"
+                                    BackgroundColor="#EAF3FF"
+                                    CornerRadius="8"
+                                    HeightRequest="40"
+                                    Margin="0,0,8,6"
+                                    Padding="14,0"
+                                    Clicked="OnEditOrderClicked"/>
+
+                            <Button x:Name="CancelOrderButton"
+                                    Text="Cancel Order"
+                                    FontSize="12"
+                                    FontAttributes="Bold"
+                                    TextColor="#C0392B"
+                                    BackgroundColor="#FCECEC"
+                                    CornerRadius="8"
+                                    HeightRequest="40"
+                                    Margin="0,0,8,6"
+                                    Padding="14,0"
+                                    Clicked="OnCancelOrderClicked"/>
+
+                            <Button Text="Print Invoice"
+                                    FontSize="12"
+                                    TextColor="#344563"
+                                    BackgroundColor="White"
+                                    BorderColor="#DCE2EA"
+                                    BorderWidth="1"
+                                    CornerRadius="8"
+                                    HeightRequest="40"
+                                    Margin="0,0,8,6"
+                                    Padding="14,0"
+                                    IsEnabled="False"/>
+
+                        </FlexLayout>
+
+                        <!-- ACCEPT / REJECT -->
+                        <FlexLayout Direction="Row"
+                                    Wrap="Wrap"
+                                    JustifyContent="Start">
+
+                            <Button x:Name="AcceptOrderButton"
+                                    Text="✓  Accept Order"
+                                    FontSize="12"
+                                    FontAttributes="Bold"
+                                    TextColor="White"
+                                    BackgroundColor="#198754"
+                                    CornerRadius="8"
+                                    HeightRequest="42"
+                                    Margin="0,0,8,0"
+                                    Padding="16,0"
+                                    Clicked="OnAcceptOrderClicked"/>
+
+                            <Button x:Name="RejectOrderButton"
+                                    Text="✕  Reject Order"
+                                    FontSize="12"
+                                    FontAttributes="Bold"
+                                    TextColor="#C0392B"
+                                    BackgroundColor="White"
+                                    BorderColor="#E5B8B8"
+                                    BorderWidth="1"
+                                    CornerRadius="8"
+                                    HeightRequest="42"
+                                    Padding="16,0"
+                                    Clicked="OnRejectOrderClicked"/>
+
+                        </FlexLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ORDER ITEMS -->
+                <Border BackgroundColor="White"
+                        Stroke="#E5EAF1"
+                        StrokeThickness="1"
+                        Padding="18"
+                        StrokeShape="RoundRectangle 12">
+
+                    <VerticalStackLayout Spacing="14">
+
+                        <Grid ColumnDefinitions="*,Auto">
+
+                            <Label Text="Order Items"
+                                   FontSize="17"
+                                   FontAttributes="Bold"
+                                   TextColor="#172B4D"/>
+
+                            <Label x:Name="ProductCountLabel"
+                                   Grid.Column="1"
+                                   Text="0 items"
+                                   FontSize="12"
+                                   TextColor="#758196"
+                                   VerticalOptions="Center"/>
+
+                        </Grid>
+
+                        <BoxView HeightRequest="1"
+                                 Color="#EDF0F5"/>
+
+                        <!-- TABLE HEADER -->
+                        <ScrollView Orientation="Horizontal"
+                                    HorizontalScrollBarVisibility="Never">
+
+                            <Grid ColumnDefinitions="230,75,110,110"
+                                  ColumnSpacing="10"
+                                  Padding="0,5">
+
+                                <Label Text="PRODUCT"
+                                       FontSize="10"
+                                       FontAttributes="Bold"
+                                       TextColor="#8792A5"/>
+
+                                <Label Grid.Column="1"
+                                       Text="QTY"
+                                       FontSize="10"
+                                       FontAttributes="Bold"
+                                       TextColor="#8792A5"
+                                       HorizontalTextAlignment="Center"/>
+
+                                <Label Grid.Column="2"
+                                       Text="UNIT PRICE"
+                                       FontSize="10"
+                                       FontAttributes="Bold"
+                                       TextColor="#8792A5"
+                                       HorizontalTextAlignment="End"/>
+
+                                <Label Grid.Column="3"
+                                       Text="SUBTOTAL"
+                                       FontSize="10"
+                                       FontAttributes="Bold"
+                                       TextColor="#8792A5"
+                                       HorizontalTextAlignment="End"/>
+
+                            </Grid>
+
+                        </ScrollView>
+
+                        <BoxView HeightRequest="1"
+                                 Color="#EDF0F5"/>
+
+                        <!-- PRODUCT ROWS -->
+                        <CollectionView x:Name="ProductsCollection"
+                                        SelectionMode="None"
+                                        HeightRequest="260">
+
+                            <CollectionView.EmptyView>
+                                <VerticalStackLayout Padding="15"
+                                                     Spacing="6">
+                                    <Label Text="No products found"
+                                           FontSize="14"
+                                           FontAttributes="Bold"
+                                           TextColor="#526078"
+                                           HorizontalTextAlignment="Center"/>
+
+                                    <Label Text="There are no items linked to this order."
+                                           FontSize="12"
+                                           TextColor="#8792A5"
+                                           HorizontalTextAlignment="Center"/>
+                                </VerticalStackLayout>
+                            </CollectionView.EmptyView>
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+
+                                    <ScrollView Orientation="Horizontal"
+                                                HorizontalScrollBarVisibility="Never">
+
+                                        <Grid ColumnDefinitions="230,75,110,110"
+                                              ColumnSpacing="10"
+                                              Padding="0,13">
+
+                                            <VerticalStackLayout Spacing="4">
+
+                                                <Label Text="{Binding ProductName}"
+                                                       FontSize="13"
+                                                       FontAttributes="Bold"
+                                                       TextColor="#26364F"/>
+
+                                                <Label Text="{Binding ProductId}"
+                                                       FontSize="10"
+                                                       TextColor="#8792A5"/>
+
+                                                <Label Text="{Binding DeliveryStatus}"
+                                                       FontSize="10"
+                                                       TextColor="#2874B8"/>
+
+                                            </VerticalStackLayout>
+
+                                            <Label Grid.Column="1"
+                                                   Text="{Binding QuantityText}"
+                                                   FontSize="12"
+                                                   TextColor="#526078"
+                                                   HorizontalTextAlignment="Center"
+                                                   VerticalTextAlignment="Center"/>
+
+                                            <Label Grid.Column="2"
+                                                   Text="{Binding RateText}"
+                                                   FontSize="12"
+                                                   TextColor="#526078"
+                                                   HorizontalTextAlignment="End"
+                                                   VerticalTextAlignment="Center"/>
+
+                                            <Label Grid.Column="3"
+                                                   Text="{Binding AmountText}"
+                                                   FontSize="12"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#26364F"
+                                                   HorizontalTextAlignment="End"
+                                                   VerticalTextAlignment="Center"/>
+
+                                        </Grid>
+
+                                    </ScrollView>
+
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+
+                        </CollectionView>
+
+                        <BoxView HeightRequest="1"
+                                 Color="#EDF0F5"/>
+
+                        <!-- TOTAL -->
+                        <Grid ColumnDefinitions="*,Auto"
+                              Padding="0,5">
+
+                            <Label Text="Order Total"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="#26364F"
+                                   VerticalOptions="Center"/>
+
+                            <Label x:Name="OrderTotalLabel"
+                                   Grid.Column="1"
+                                   Text="₹ 0.00"
+                                   FontSize="21"
+                                   FontAttributes="Bold"
+                                   TextColor="#198754"/>
+
+                        </Grid>
+
+                        <Label Text="Total is calculated from available product rates and billable quantities."
+                               FontSize="10"
+                               TextColor="#8792A5"/>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- CUSTOMER AND SHIPPING INFORMATION -->
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="14">
+
+                    <!-- CUSTOMER DETAILS -->
+                    <Border Grid.Column="0"
+                            BackgroundColor="White"
+                            Stroke="#E5EAF1"
+                            StrokeThickness="1"
+                            Padding="16"
+                            StrokeShape="RoundRectangle 12">
+
+                        <VerticalStackLayout Spacing="12">
+
+                            <Label Text="Customer Details"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#172B4D"/>
+
+                            <BoxView HeightRequest="1"
+                                     Color="#EDF0F5"/>
+
+                            <Label Text="CUSTOMER NAME"
+                                   FontSize="10"
+                                   FontAttributes="Bold"
+                                   TextColor="#8792A5"/>
+
+                            <Label x:Name="DealerNameLabel"
+                                   Text="Customer"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="#26364F"/>
+
+                            <Label Text="CUSTOMER ID"
+                                   FontSize="10"
+                                   FontAttributes="Bold"
+                                   TextColor="#8792A5"/>
+
+                            <Label x:Name="DealerIdLabel"
+                                   Text="-"
+                                   FontSize="11"
+                                   TextColor="#526078"/>
+
+                            <Label Text="EMAIL"
+                                   FontSize="10"
+                                   FontAttributes="Bold"
+                                   TextColor="#8792A5"/>
+
+                            <Label x:Name="EmailLabel"
+                                   Text="Not available"
+                                   FontSize="11"
+                                   TextColor="#526078"
+                                   LineBreakMode="WordWrap"/>
+
+                            <Label Text="PHONE"
+                                   FontSize="10"
+                                   FontAttributes="Bold"
+                                   TextColor="#8792A5"/>
+
+                            <Label x:Name="PhoneLabel"
+                                   Text="Not available"
+                                   FontSize="11"
+                                   TextColor="#526078"/>
+
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- SHIPPING ADDRESS -->
+                    <Border Grid.Column="1"
+                            BackgroundColor="White"
+                            Stroke="#E5EAF1"
+                            StrokeThickness="1"
+                            Padding="16"
+                            StrokeShape="RoundRectangle 12">
+
+                        <VerticalStackLayout Spacing="12">
+
+                            <Label Text="Shipping Address"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#172B4D"/>
+
+                            <BoxView HeightRequest="1"
+                                     Color="#EDF0F5"/>
+
+                            <Label Text="DELIVERY ADDRESS"
+                                   FontSize="10"
+                                   FontAttributes="Bold"
+                                   TextColor="#8792A5"/>
+
+                            <Label x:Name="AddressLabel"
+                                   Text="Address not available"
+                                   FontSize="13"
+                                   TextColor="#526078"
+                                   LineBreakMode="WordWrap"/>
+
+                            <Label Text="The saved customer address is shown here."
+                                   FontSize="10"
+                                   TextColor="#8792A5"/>
+
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+
+                <!-- ORDER INFORMATION -->
+                <Border BackgroundColor="White"
+                        Stroke="#E5EAF1"
+                        StrokeThickness="1"
+                        Padding="18"
+                        StrokeShape="RoundRectangle 12">
+
+                    <VerticalStackLayout Spacing="13">
+
+                        <Label Text="Order Information"
+                               FontSize="17"
+                               FontAttributes="Bold"
+                               TextColor="#172B4D"/>
+
+                        <BoxView HeightRequest="1"
+                                 Color="#EDF0F5"/>
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Order Number"
+                                   FontSize="12"
+                                   TextColor="#758196"/>
+
+                            <Label x:Name="InfoOrderNumberLabel"
+                                   Grid.Column="1"
+                                   FontSize="12"
+                                   TextColor="#26364F"/>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Order Date"
+                                   FontSize="12"
+                                   TextColor="#758196"/>
+
+                            <Label x:Name="InfoOrderDateLabel"
+                                   Grid.Column="1"
+                                   FontSize="12"
+                                   TextColor="#26364F"/>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Delivery Date"
+                                   FontSize="12"
+                                   TextColor="#758196"/>
+
+                            <Label x:Name="InfoDeliveryDateLabel"
+                                   Grid.Column="1"
+                                   FontSize="12"
+                                   TextColor="#26364F"/>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Order Status"
+                                   FontSize="12"
+                                   TextColor="#758196"/>
+
+                            <Label x:Name="InfoOrderStatusLabel"
+                                   Grid.Column="1"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="#198754"/>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Delivery Status"
+                                   FontSize="12"
+                                   TextColor="#758196"/>
+
+                            <Label x:Name="InfoDeliveryStatusLabel"
+                                   Grid.Column="1"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="#26364F"/>
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentView>
