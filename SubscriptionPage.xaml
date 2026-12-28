@@ -1,0 +1,907 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMVVMDEMO.Pages.ProductPages.SubscriptionPage"
+    xmlns:controls="clr-namespace:MauiAppMVVMDEMO.Pages.Common.Controls"
+    BackgroundColor="White"
+    NavigationPage.HasNavigationBar="False"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- ===================================================== -->
+        <!-- HEADER -->
+        <!-- ===================================================== -->
+
+        <Grid
+            Grid.Row="0"
+            Padding="18,8,18,4"
+            ColumnDefinitions="Auto,*,Auto,Auto"
+            ColumnSpacing="10">
+
+            <!-- BACK -->
+            <controls:UniversalBackButton
+                Grid.Column="0"
+                />
+
+            <!-- TITLE -->
+            <Label
+                Grid.Column="1"
+                Text="Edit Subscription"
+                FontSize="25"
+                FontAttributes="Bold"
+                TextColor="Black"
+                VerticalOptions="Center"
+                LineBreakMode="TailTruncation"/>
+
+
+            <!-- PAUSE -->
+            <Border
+                Grid.Column="2"
+                WidthRequest="38"
+                HeightRequest="38"
+                StrokeThickness="0"
+                BackgroundColor="Transparent"
+                VerticalOptions="Center">
+
+                <Border.GestureRecognizers>
+
+                    <TapGestureRecognizer
+                        Tapped="PauseButton_Clicked"/>
+
+                </Border.GestureRecognizers>
+
+                <Label
+                     x:Name="PauseIconLabel"
+                    Text="Ⅱ"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="Black"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"/>
+
+            </Border>
+
+
+            <!-- DELETE -->
+            <Border
+                Grid.Column="3"
+                WidthRequest="38"
+                HeightRequest="38"
+                StrokeThickness="0"
+                BackgroundColor="Transparent"
+                VerticalOptions="Center">
+
+                <Border.GestureRecognizers>
+
+                    <TapGestureRecognizer
+                        Tapped="DeleteButton_Clicked"/>
+
+                </Border.GestureRecognizers>
+
+                <Image
+                    Source="delete.png" 
+                 HeightRequest="23"
+                    WidthRequest="23"
+                  />
+
+            </Border>
+
+        </Grid>
+
+
+        <!-- ===================================================== -->
+        <!-- MAIN CONTENT -->
+        <!-- ===================================================== -->
+
+        <ScrollView
+            Grid.Row="1"
+            VerticalScrollBarVisibility="Never">
+
+            <VerticalStackLayout
+                Padding="18,12,18,25"
+                Spacing="18">
+
+
+                <!-- ================================================= -->
+                <!-- PRODUCT CARD -->
+                <!-- ================================================= -->
+
+                <Border
+                    BackgroundColor="#F7F7F7"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 22"
+                    Padding="14">
+
+                    <Grid
+                        ColumnDefinitions="112,*,Auto"
+                        ColumnSpacing="12"
+                        MinimumHeightRequest="100">
+
+
+                        <!-- PRODUCT IMAGE -->
+                        <Border
+                            Grid.Column="0"
+                            WidthRequest="100"
+                            HeightRequest="100"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 15"
+                            HorizontalOptions="Start"
+                            VerticalOptions="Center">
+
+                            <Image
+                                x:Name="ProductImage"
+                                Source="a2buffalomilk.png"
+                                Aspect="AspectFit"
+                                Margin="7"/>
+
+                        </Border>
+
+
+                        <!-- PRODUCT DETAILS -->
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            VerticalOptions="Center"
+                            Spacing="5">
+
+                            <Label
+                                x:Name="ProductNameLabel"
+                                Text="A2 Buffalo Milk"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="Black"
+                                LineBreakMode="TailTruncation"/>
+
+                            <Label
+                                x:Name="ProductUnitLabel"
+                                Text="500 ML"
+                                FontSize="15"
+                                TextColor="#444444"/>
+
+                        </VerticalStackLayout>
+
+
+                        <!-- PRICE -->
+                        <Label
+                            x:Name="ProductPriceLabel"
+                            Grid.Column="2"
+                            Text="₹63"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="Black"
+                            VerticalOptions="Center"/>
+
+                    </Grid>
+
+                </Border>
+
+
+                <!-- ================================================= -->
+                <!-- FREQUENCY CARD -->
+                <!-- ================================================= -->
+
+                <Border
+                    BackgroundColor="#F7F7F7"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 22"
+                    Padding="20,22">
+
+                    <VerticalStackLayout
+                        Spacing="18">
+
+
+                        <!-- FREQUENCY TITLE -->
+
+                        <Label
+                            Text="Frequency"
+                            FontSize="23"
+                            FontAttributes="Bold"
+                            TextColor="Black"/>
+
+
+                        <!-- ================================================= -->
+                        <!-- FREQUENCY BUTTONS -->
+                        <!-- ================================================= -->
+
+                        <Grid
+                            ColumnDefinitions="*,*,*"
+                            ColumnSpacing="10">
+
+                            <!-- DAILY -->
+
+                            <Border
+                                x:Name="DailyBorder"
+                                Grid.Column="0"
+                                HeightRequest="58"
+                                BackgroundColor="Black"
+                                Stroke="Black"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 30">
+
+                                <Border.GestureRecognizers>
+
+                                    <TapGestureRecognizer
+                                        Tapped="Daily_Tapped"/>
+
+                                </Border.GestureRecognizers>
+
+                                <Label
+                                    x:Name="DailyLabel"
+                                    Text="Daily"
+                                    FontSize="17"
+                                    TextColor="White"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"/>
+
+                            </Border>
+
+
+                            <!-- ALTERNATE -->
+
+                            <Border
+                                x:Name="AlternateBorder"
+                                Grid.Column="1"
+                                HeightRequest="58"
+                                BackgroundColor="White"
+                                Stroke="#D7D7D7"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 30">
+
+                                <Border.GestureRecognizers>
+
+                                    <TapGestureRecognizer
+                                        Tapped="Alternate_Tapped"/>
+
+                                </Border.GestureRecognizers>
+
+                                <Label
+                                    x:Name="AlternateLabel"
+                                    Text="Alternate"
+                                    FontSize="16"
+                                    TextColor="#666666"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"/>
+
+                            </Border>
+
+
+                            <!-- CUSTOM -->
+
+                            <Border
+                                x:Name="CustomBorder"
+                                Grid.Column="2"
+                                HeightRequest="58"
+                                BackgroundColor="White"
+                                Stroke="#D7D7D7"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 30">
+
+                                <Border.GestureRecognizers>
+
+                                    <TapGestureRecognizer
+                                        Tapped="Custom_Tapped"/>
+
+                                </Border.GestureRecognizers>
+
+                                <Label
+                                    x:Name="CustomLabel"
+                                    Text="Custom"
+                                    FontSize="16"
+                                    TextColor="#666666"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"/>
+
+                            </Border>
+
+                        </Grid>
+
+
+                        <!-- ================================================= -->
+                        <!-- SELECT DATE -->
+                        <!-- ================================================= -->
+
+                        <Label
+                            
+                            x:Name="DateTitleLabel"
+                            Text="Start Date"
+                            FontSize="16"
+                            TextColor="#666666"
+                            Margin="0,4,0,0"/>
+
+
+                        <!-- DATE BOX -->
+
+                        <Border
+                            x:Name="DateBorder"
+                            HeightRequest="60"
+                             BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}"
+                             Stroke="{AppThemeBinding Light=#D5D5D5, Dark=#555555}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 16"
+                            Padding="16,0">
+
+                            <Grid
+                                ColumnDefinitions="*,45"
+                                VerticalOptions="Center">
+
+
+                                <!-- DATE -->
+                                <Label
+                                    x:Name="DateLabel"
+                                    Grid.Column="0"
+                                    Text="12-8-2026"
+                                    FontSize="17"
+                                    FontAttributes="None"
+                                    TextColor="{AppThemeBinding Light=#666666, Dark=#BBBBBB}"
+                                    VerticalOptions="Center"/>
+
+
+                                <!-- CALENDAR -->
+
+                                <Border
+                                    x:Name="AlternativeCalendarBorder"
+                                    Grid.Column="1"
+                                    WidthRequest="44"
+                                    HeightRequest="44"
+                                    BackgroundColor="Transparent"
+                                    StrokeThickness="0"
+                                    HorizontalOptions="End">
+
+                                    <Border.GestureRecognizers>
+
+                                        <TapGestureRecognizer
+                                            Tapped="CalendarIcon_Tapped"/>
+
+                                    </Border.GestureRecognizers>
+
+                                    <Image
+        Source="calendar.png"
+        WidthRequest="25"
+        HeightRequest="25"
+        Aspect="AspectFit"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"
+        InputTransparent="True"/>
+
+
+                                </Border>
+
+
+                                <!-- HIDDEN DATE PICKER -->
+
+                                <DatePicker
+                                    x:Name="SubscriptionDatePicker"
+                                    Grid.Column="1"
+                                    WidthRequest="1"
+                                    HeightRequest="1"
+                                    Opacity="0.01"
+                                    HorizontalOptions="End"
+                                    VerticalOptions="Center"
+                                    DateSelected="SubscriptionDatePicker_DateSelected"/>
+
+                            </Grid>
+
+                        </Border>
+
+
+                        <!-- ================================================= -->
+                        <!-- DAILY SECTION -->
+                        <!-- ================================================= -->
+
+                        <VerticalStackLayout
+                            x:Name="DailySection"
+                            Spacing="12"
+                            Margin="0,4,0,0">
+
+                            <Grid
+                                ColumnDefinitions="*,Auto"
+                                VerticalOptions="Center">
+
+                                <Label
+                                    Text="Select Quantity"
+                                    FontSize="17"
+                                    TextColor="Black"
+                                    VerticalOptions="Center"/>
+
+
+                                <Border
+                                    Grid.Column="1"
+                                    WidthRequest="166"
+                                    HeightRequest="56"
+                                    BackgroundColor="White"
+                                    Stroke="#DDDDDD"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 15">
+
+                                    <Grid
+                                        ColumnDefinitions="*,*,*">
+
+                                        <Button
+                                            Grid.Column="0"
+                                            Text="−"
+                                            FontSize="22"
+                                            TextColor="Black"
+                                            BackgroundColor="Transparent"
+                                            Padding="0"
+                                            Clicked="DailyMinus_Clicked"/>
+
+                                        <!-- QUANTITY -->
+                                        <Grid
+            x:Name="DailyQuantityContainer"
+            Grid.Column="1"
+            WidthRequest="80"
+            HeightRequest="50">
+
+                                            <Label
+                x:Name="DailyQuantityLabel"
+                Text="1"
+                FontSize="18"
+                FontAttributes="Bold"
+                TextColor="Black"
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="Center"
+                HorizontalOptions="Fill"
+                VerticalOptions="Fill">
+                                                <Label.GestureRecognizers>
+                                                    <TapGestureRecognizer
+            Tapped="DailyQuantityLabel_Tapped"/>
+                                                </Label.GestureRecognizers>
+
+                                            </Label>
+
+                                            <Entry
+                x:Name="DailyQuantityEntry"
+                Text="1"
+                FontSize="18"
+                FontAttributes="Bold"
+                TextColor="Black"
+                Keyboard="Numeric"
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="Center"
+                HorizontalOptions="Fill"
+                VerticalOptions="Fill"
+                BackgroundColor="Transparent"
+                ClearButtonVisibility="Never"
+                IsVisible="False"
+    Completed="DailyQuantityEntry_Completed"
+    Unfocused="DailyQuantityEntry_Unfocused"/>
+                                        </Grid>
+
+                                        <Button
+                                            Grid.Column="2"
+                                            Text="+"
+                                            FontSize="22"
+                                            TextColor="Black"
+                                            BackgroundColor="Transparent"
+                                            Padding="0"
+                                            Clicked="DailyPlus_Clicked"/>
+
+                                    </Grid>
+
+                                </Border>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+
+                        <!-- ================================================= -->
+                        <!-- ALTERNATE SECTION -->
+                        <!-- ================================================= -->
+
+                        <VerticalStackLayout
+                            x:Name="AlternateSection"
+                            IsVisible="False"
+                            Spacing="14"
+                            Margin="0,2,0,0">
+
+
+                            <!-- START QUANTITY -->
+
+                            <Grid
+                                ColumnDefinitions="*,Auto">
+
+                                <Label
+                                    Text="Start Date Quantity"
+                                    FontSize="17"
+                                    TextColor="Black"
+                                    VerticalOptions="Center"/>
+
+                                <Border
+                                    Grid.Column="1"
+                                    WidthRequest="166"
+                                    HeightRequest="56"
+                                    BackgroundColor="White"
+                                    Stroke="#DDDDDD"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 15">
+
+                                    <Grid
+                                        ColumnDefinitions="*,*,*">
+
+                                        <Button
+                                            Grid.Column="0"
+                                            Text="−"
+                                            FontSize="22"
+                                            TextColor="Black"
+                                            BackgroundColor="Transparent"
+                                            Padding="0"
+                                            Clicked="AlternateStartMinus_Clicked"/>
+
+                                        <Label
+                                            x:Name="AlternateStartQuantityLabel"
+                                            Grid.Column="1"
+                                            Text="1"
+                                            FontSize="18"
+                                            FontAttributes="Bold"
+                                            TextColor="Black"
+                                            HorizontalTextAlignment="Center"
+                                            VerticalTextAlignment="Center"/>
+
+                                        <Button
+                                            Grid.Column="2"
+                                            Text="+"
+                                            FontSize="22"
+                                            TextColor="Black"
+                                            BackgroundColor="Transparent"
+                                            Padding="0"
+                                            Clicked="AlternateStartPlus_Clicked"/>
+
+                                    </Grid>
+
+                                </Border>
+
+                            </Grid>
+
+
+                            <!-- SUCCEEDING QUANTITY -->
+
+                            <Grid
+                                ColumnDefinitions="*,Auto">
+
+                                <Label
+                                    Text="Succeeding Day Quantity"
+                                    FontSize="17"
+                                    TextColor="Black"
+                                    VerticalOptions="Center"/>
+
+                                <Border
+                                    Grid.Column="1"
+                                    WidthRequest="166"
+                                    HeightRequest="56"
+                                    BackgroundColor="White"
+                                    Stroke="#DDDDDD"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 15">
+
+                                    <Grid
+                                        ColumnDefinitions="*,*,*">
+
+                                        <Button
+                                            Grid.Column="0"
+                                            Text="−"
+                                            FontSize="22"
+                                            TextColor="Black"
+                                            BackgroundColor="Transparent"
+                                            Padding="0"
+                                            Clicked="AlternateNextMinus_Clicked"/>
+
+                                        <Label
+                                            x:Name="AlternateNextQuantityLabel"
+                                            Grid.Column="1"
+                                            Text="0"
+                                            FontSize="18"
+                                            FontAttributes="Bold"
+                                            TextColor="Black"
+                                            HorizontalTextAlignment="Center"
+                                            VerticalTextAlignment="Center"/>
+
+                                        <Button
+                                            Grid.Column="2"
+                                            Text="+"
+                                            FontSize="22"
+                                            TextColor="Black"
+                                            BackgroundColor="Transparent"
+                                            Padding="0"
+                                            Clicked="AlternateNextPlus_Clicked"/>
+
+                                    </Grid>
+
+                                </Border>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+
+                        <!-- ================================================= -->
+                        <!-- CUSTOM SECTION -->
+                        <!-- ================================================= -->
+
+                        <VerticalStackLayout
+                            x:Name="CustomSection"
+                            IsVisible="False"
+                            Spacing="12"
+                            Margin="0,2,0,0">
+
+
+                            <Label
+                                Text="Select Days"
+                                FontSize="16"
+                                TextColor="#666666"/>
+
+
+                            <!-- 7 DAYS -->
+
+                            <Grid
+                                ColumnDefinitions="*,*,*,*,*,*,*"
+                                ColumnSpacing="6">
+
+                                <!-- SUN -->
+
+                                <Border
+                                    x:Name="SundayBorder"
+                                    Grid.Column="0"
+                                    HeightRequest="52"
+                                    BackgroundColor="White"
+                                    Stroke="#D7D7D7"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 9">
+
+                                    <Border.GestureRecognizers>
+
+                                        <TapGestureRecognizer
+                                            Tapped="Sunday_Tapped"/>
+
+                                    </Border.GestureRecognizers>
+
+                                    <Label
+                                        Text="Su"
+                                        FontSize="15"
+                                        TextColor="Black"
+                                        HorizontalTextAlignment="Center"
+                                        VerticalTextAlignment="Center"/>
+
+                                </Border>
+
+
+                                <!-- MON -->
+
+                                <Border
+                                    x:Name="MondayBorder"
+                                    Grid.Column="1"
+                                    HeightRequest="52"
+                                    BackgroundColor="White"
+                                    Stroke="#D7D7D7"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 9">
+
+                                    <Border.GestureRecognizers>
+
+                                        <TapGestureRecognizer
+                                            Tapped="Monday_Tapped"/>
+
+                                    </Border.GestureRecognizers>
+
+                                    <Label
+                                        Text="Mo"
+                                        FontSize="15"
+                                        TextColor="Black"
+                                        HorizontalTextAlignment="Center"
+                                        VerticalTextAlignment="Center"/>
+
+                                </Border>
+
+
+                                <!-- TUE -->
+
+                                <Border
+                                    x:Name="TuesdayBorder"
+                                    Grid.Column="2"
+                                    HeightRequest="52"
+                                    BackgroundColor="White"
+                                    Stroke="#D7D7D7"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 9">
+
+                                    <Border.GestureRecognizers>
+
+                                        <TapGestureRecognizer
+                                            Tapped="Tuesday_Tapped"/>
+
+                                    </Border.GestureRecognizers>
+
+                                    <Label
+                                        Text="Tu"
+                                        FontSize="15"
+                                        TextColor="Black"
+                                        HorizontalTextAlignment="Center"
+                                        VerticalTextAlignment="Center"/>
+
+                                </Border>
+
+
+                                <!-- WED -->
+
+                                <Border
+                                    x:Name="WednesdayBorder"
+                                    Grid.Column="3"
+                                    HeightRequest="52"
+                                    BackgroundColor="White"
+                                    Stroke="#D7D7D7"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 9">
+
+                                    <Border.GestureRecognizers>
+
+                                        <TapGestureRecognizer
+                                            Tapped="Wednesday_Tapped"/>
+
+                                    </Border.GestureRecognizers>
+
+                                    <Label
+                                        Text="We"
+                                        FontSize="15"
+                                        TextColor="Black"
+                                        HorizontalTextAlignment="Center"
+                                        VerticalTextAlignment="Center"/>
+
+                                </Border>
+
+
+                                <!-- THU -->
+
+                                <Border
+                                    x:Name="ThursdayBorder"
+                                    Grid.Column="4"
+                                    HeightRequest="52"
+                                    BackgroundColor="White"
+                                    Stroke="#D7D7D7"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 9">
+
+                                    <Border.GestureRecognizers>
+
+                                        <TapGestureRecognizer
+                                            Tapped="Thursday_Tapped"/>
+
+                                    </Border.GestureRecognizers>
+
+                                    <Label
+                                        Text="Th"
+                                        FontSize="15"
+                                        TextColor="Black"
+                                        HorizontalTextAlignment="Center"
+                                        VerticalTextAlignment="Center"/>
+
+                                </Border>
+
+
+                                <!-- FRI -->
+
+                                <Border
+                                    x:Name="FridayBorder"
+                                    Grid.Column="5"
+                                    HeightRequest="52"
+                                    BackgroundColor="White"
+                                    Stroke="#D7D7D7"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 9">
+
+                                    <Border.GestureRecognizers>
+
+                                        <TapGestureRecognizer
+                                            Tapped="Friday_Tapped"/>
+
+                                    </Border.GestureRecognizers>
+
+                                    <Label
+                                        Text="Fr"
+                                        FontSize="15"
+                                        TextColor="Black"
+                                        HorizontalTextAlignment="Center"
+                                        VerticalTextAlignment="Center"/>
+
+                                </Border>
+
+
+                                <!-- SAT -->
+
+                                <Border
+                                    x:Name="SaturdayBorder"
+                                    Grid.Column="6"
+                                    HeightRequest="52"
+                                    BackgroundColor="White"
+                                    Stroke="#D7D7D7"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 9">
+
+                                    <Border.GestureRecognizers>
+
+                                        <TapGestureRecognizer
+                                            Tapped="Saturday_Tapped"/>
+
+                                    </Border.GestureRecognizers>
+
+                                    <Label
+                                        Text="Sa"
+                                        FontSize="15"
+                                        TextColor="Black"
+                                        HorizontalTextAlignment="Center"
+                                        VerticalTextAlignment="Center"/>
+
+                                </Border>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+
+        <!-- ===================================================== -->
+        <!-- BOTTOM UPDATE BUTTON -->
+        <!-- ===================================================== -->
+
+        <!-- ===================================================== -->
+        <!-- BOTTOM ACTION BUTTONS -->
+        <!-- ===================================================== -->
+
+        <Border
+    Grid.Row="2"
+    BackgroundColor="White"
+    StrokeThickness="0"
+    Padding="18,8,18,18">
+
+            <Grid>
+
+                <!-- ================================================= -->
+                <!-- PLACE ORDER BUTTON -->
+                <!-- Used only for NEW subscription -->
+                <!-- ================================================= -->
+
+                <Button
+            x:Name="PlaceOrderButton"
+            Text="Place Order"
+            FontSize="18"
+            FontAttributes="Bold"
+            TextColor="White"
+            BackgroundColor="Black"
+            CornerRadius="25"
+            HeightRequest="56"
+            Clicked="PlaceOrderButton_Clicked"/>
+
+
+                <!-- ================================================= -->
+                <!-- UPDATE BUTTON -->
+                <!-- Used only for EXISTING subscription -->
+                <!-- ================================================= -->
+
+                <Button
+            x:Name="UpdateButton"
+            Text="Update"
+            FontSize="18"
+            FontAttributes="Bold"
+            TextColor="#AAAAAA"
+            BackgroundColor="#EEEEEE"
+            CornerRadius="25"
+            HeightRequest="56"
+            Clicked="UpdateButton_Clicked"
+            IsVisible="False"/>
+
+            </Grid>
+
+        </Border>
+
+    </Grid>
+
+</ContentPage>
