@@ -1,0 +1,68 @@
+
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMVVMDEMO.AdminPages.SubscriptionPages.AdminSubscriptionsPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="18">
+
+            <Label
+                Text="Manage Subscriptions"
+                FontSize="25"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=#20252D, Dark=#F9FAFB}"/>
+
+            <Label
+                Text="View and manage customer subscriptions"
+                FontSize="13"
+                TextColor="{AppThemeBinding Light=#777777, Dark=#9CA3AF}"/>
+
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+
+                <Entry
+                    x:Name="SearchEntry"
+                    Grid.Column="0"
+                    Placeholder="Search customer or product"
+                    ReturnType="Search"
+                    Completed="OnSearchClicked"
+                    ClearButtonVisibility="WhileEditing"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1F2937}"
+                    TextColor="{AppThemeBinding Light=#222222, Dark=White}"
+                    PlaceholderColor="Gray"/>
+
+                <Button
+                    Grid.Column="1"
+                    Text="🔍"
+                    FontSize="20"
+                    WidthRequest="48"
+                    HeightRequest="48"
+                    Padding="0"
+                    BackgroundColor="White"
+                    TextColor="Black"
+                    CornerRadius="10"
+                    Clicked="OnSearchClicked"/>
+
+                <Button
+                    Grid.Column="2"
+                    Text="Refresh"
+                    HeightRequest="48"
+                    Clicked="OnRefreshClicked"/>
+
+            </Grid>
+
+            <Label
+                x:Name="TotalSubscriptionsLabel"
+                Text="Customers: 0 | Product Subscriptions: 0"
+                FontSize="15"
+                FontAttributes="Bold"/>
+
+            <VerticalStackLayout
+                x:Name="SubscriptionsList"
+                Spacing="12"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentView>
+
