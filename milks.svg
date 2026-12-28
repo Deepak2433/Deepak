@@ -1,0 +1,19 @@
+<!--?xml version="1.0" encoding="UTF-8"?-->
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+
+    <!-- Blue background -->
+    <rect width="512" height="512" rx="100" fill="#2196F3"></rect>
+
+    <!-- White milk bottle -->
+    <path d="M190 120
+             L190 180
+             C190 195 170 210 170 240
+             L170 390
+             C170 420 190 440 220 440
+             L292 440
+             C322 440 342 420 342 390
+             L342 240
+             C342 210 322 195 322 180
+             L322 120
+             Z" fill="white"></path>
+</svg>
