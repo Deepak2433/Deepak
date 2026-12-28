@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMVVMDEMO.Pages.HomePages.DashboardPage"
+   
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="*,80">
+
+        <!-- Main Content -->
+        <Grid Grid.Row="0" BackgroundColor="White">
+
+            <!-- Your page content goes here -->
+
+        </Grid>
+
+        <!-- Bottom Navigation -->
+        <Border Grid.Row="1"
+                BackgroundColor="White"
+                StrokeThickness="0">
+
+            <Grid ColumnDefinitions="*,*,*,*"
+                  Padding="10,8">
+
+                <!-- Home -->
+                <VerticalStackLayout Grid.Column="0"
+                                     HorizontalOptions="Center"
+                                     Spacing="4">
+
+                    <ImageButton
+                        Source="home.png"
+                        WidthRequest="28"
+                        HeightRequest="28"
+                        BackgroundColor="Transparent"
+                        Clicked="Home_Clicked"/>
+
+                    <Label
+                        Text="Home"
+                        FontSize="13"
+                        HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <!-- Products -->
+                <VerticalStackLayout Grid.Column="1"
+                                     HorizontalOptions="Center"
+                                     Spacing="4">
+
+                    <ImageButton
+                        Source="products.png"
+                        WidthRequest="28"
+                        HeightRequest="28"
+                        BackgroundColor="Transparent"
+                        Clicked="Products_Clicked"/>
+
+                    <Label
+                        Text="Products"
+                        FontSize="13"
+                        HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <!-- My Orders -->
+                <VerticalStackLayout Grid.Column="2"
+                                     HorizontalOptions="Center"
+                                     Spacing="4">
+
+                    <ImageButton
+                        Source="myorders.png"
+                        WidthRequest="28"
+                        HeightRequest="28"
+                        BackgroundColor="Transparent"
+                        Clicked="MyOrders_Clicked"/>
+
+                    <Label
+                        Text="My Orders"
+                        FontSize="13"
+                        HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <!-- Account -->
+                <VerticalStackLayout Grid.Column="3"
+                                     HorizontalOptions="Center"
+                                     Spacing="4">
+
+                    <ImageButton
+                        Source="user.png"
+                        WidthRequest="28"
+                        HeightRequest="28"
+                        BackgroundColor="Transparent"
+                        Clicked="Account_Clicked"/>
+
+                    <Label
+                        Text="Account"
+                        FontSize="13"
+                        HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+            </Grid>
+
+        </Border>
+
+    </Grid>
+
+</ContentPage>

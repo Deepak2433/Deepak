@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage
+ xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+ xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+ x:Class="MauiAppMVVMDEMO.Pages.HomePage"
+ BackgroundColor="{AppThemeBinding Light=#F9F9F9, Dark=#121212}"
+ NavigationPage.HasNavigationBar="False"
+ Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+
+        <VerticalStackLayout
+        Padding="20,10,20,30"
+        Spacing="20">
+
+
+            <!-- HEADER -->
+
+            <Grid
+    ColumnDefinitions="*,Auto,Auto,Auto"
+    ColumnSpacing="10"
+    VerticalOptions="Start">
+
+                <!-- Welcome + Location -->
+
+                <VerticalStackLayout
+        Grid.Column="0"
+        Spacing="5"
+        VerticalOptions="Center"
+        HorizontalOptions="Fill"
+        MinimumWidthRequest="0">
+
+                    <Label
+            x:Name="WelcomeLabel"
+            Text="Hello 👋"
+            FontSize="18"
+            FontAttributes="Bold"
+            TextColor="{AppThemeBinding Light=Black, Dark=White}"
+            LineBreakMode="TailTruncation"
+            MaxLines="1" />
+
+                    <Grid
+            ColumnDefinitions="22,*"
+            ColumnSpacing="4"
+            HorizontalOptions="Fill"
+            MinimumWidthRequest="0">
+
+                        <Image
+                Grid.Column="0"
+                Source="location.png"
+                WidthRequest="20"
+                HeightRequest="20"
+                Aspect="AspectFit"
+                HorizontalOptions="Center"
+                VerticalOptions="Start" />
+
+                        <Label
+                Grid.Column="1"
+                x:Name="HomeAddressLabel"
+                Text="Select delivery location"
+                FontSize="12"
+                TextColor="{AppThemeBinding Light=Gray, Dark=#BDBDBD}"
+                VerticalOptions="Center"
+                HorizontalOptions="Fill"
+              LineBreakMode="WordWrap"
+MaxLines="4" />
+
+                    </Grid>
+
+                </VerticalStackLayout>
+
+                <!-- Notification icon: fixed size -->
+
+                <Image
+Grid.Column="1"
+Source="prefer.png"
+WidthRequest="23"
+HeightRequest="23"
+Aspect="AspectFit"
+HorizontalOptions="Center"
+VerticalOptions="Center" />
+
+                <Image
+        Grid.Column="2"
+        Source="notification.png"
+        WidthRequest="23"
+        HeightRequest="23"
+        Aspect="AspectFit"
+        HorizontalOptions="Center"
+        VerticalOptions="Center" />
+
+                <!-- Customer support icon: fixed size -->
+
+                <Image
+        Grid.Column="3"
+        Source="support.png"
+        WidthRequest="20"
+        HeightRequest="20"
+        Aspect="AspectFit"
+        HorizontalOptions="Center"
+        VerticalOptions="Center">
+
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer
+                Tapped="OnjTapped" />
+                    </Image.GestureRecognizers>
+
+                </Image>
+
+            </Grid>
+
+
+
+            <!-- ============================================= -->
+            <!-- PRODUCT TITLE -->
+            <!-- ============================================= -->
+
+            <Grid
+            ColumnDefinitions="*,Auto"
+            Margin="0,10,0,0">
+
+                <Label
+                Grid.Column="0"
+                Text="Popular Products"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                <Label
+                Grid.Column="1"
+                Text="Swipe →"
+                FontSize="13"
+                TextColor="{AppThemeBinding Light=Gray, Dark=#BDBDBD}"
+                VerticalOptions="Center" />
+
+            </Grid>
+
+
+            <!-- ============================================= -->
+            <!-- AUTOMATIC HORIZONTAL PRODUCT SLIDESHOW -->
+            <!-- ============================================= -->
+
+            <CarouselView
+            x:Name="ProductsCarousel"
+            HeightRequest="320"
+            HorizontalOptions="Fill"
+            VerticalOptions="Start"
+            Loop="True"
+            IsBounceEnabled="True"
+            PeekAreaInsets="10"
+            IndicatorView="{x:Reference ProductIndicator}"
+            PositionChanged="ProductsCarousel_PositionChanged">
+
+                <CarouselView.ItemTemplate>
+
+                    <DataTemplate>
+
+                        <!-- PRODUCT CARD -->
+
+                        <Border
+                        Margin="5,5,5,10"
+                        Padding="15"
+                        HeightRequest="300"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}"
+                        Stroke="{AppThemeBinding Light=#E0E0E0, Dark=#444444}"
+                        StrokeThickness="0.5"
+                        StrokeShape="RoundRectangle 25"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Center">
+
+                            <Grid
+                            ColumnDefinitions="150,*"
+                            ColumnSpacing="15">
+
+                                <!-- PRODUCT IMAGE -->
+
+                                <Image
+                                Grid.Column="0"
+                                Source="{Binding ProductImage}"
+                                WidthRequest="140"
+                                HeightRequest="180"
+                                Aspect="AspectFit"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center" />
+
+                                <!-- PRODUCT DETAILS -->
+
+                                <VerticalStackLayout
+                                Grid.Column="1"
+                                Spacing="7"
+                                VerticalOptions="Center">
+
+                                    <Label
+                                    Text="{Binding Name}"
+                                    FontSize="20"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                                    LineBreakMode="WordWrap" />
+
+                                    <Label
+                                    Text="{Binding Unit}"
+                                    FontSize="15"
+                                    TextColor="{AppThemeBinding Light=Gray, Dark=#BDBDBD}" />
+
+                                    <Label
+                                    Text="{Binding MRP, StringFormat='₹{0:0.##}'}"
+                                    FontSize="26"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light=Green, Dark=#66BB6A}" />
+
+                                    <Button
+                                    Text="View"
+                                    WidthRequest="115"
+                                    HeightRequest="45"
+                                    CornerRadius="23"
+                                    BackgroundColor="{AppThemeBinding Light=#DDF5E3, Dark=#29432F}"
+                                    TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                                    FontSize="15"
+                                    CommandParameter="{Binding}"
+                                    Clicked="OnAddProductClicked" />
+
+                                </VerticalStackLayout>
+
+                            </Grid>
+
+                        </Border>
+
+                    </DataTemplate>
+
+                </CarouselView.ItemTemplate>
+
+            </CarouselView>
+
+
+            <!-- ============================================= -->
+            <!-- SLIDE INDICATORS -->
+            <!-- ============================================= -->
+
+            <IndicatorView
+            x:Name="ProductIndicator"
+            HorizontalOptions="Center"
+            Margin="0,10,0,0"
+            IndicatorColor="{AppThemeBinding Light=#D0D0D0, Dark=#555555}"
+            SelectedIndicatorColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"
+            IndicatorSize="8" />
+
+
+            <!-- ============================================= -->
+            <!-- INFORMATION CARD -->
+            <!-- ============================================= -->
+
+            <Border
+            StrokeThickness="0"
+            BackgroundColor="{AppThemeBinding Light=#F1F8F3, Dark=#1E2A21}"
+            StrokeShape="RoundRectangle 20"
+            Padding="20"
+            Margin="0,5,0,20">
+
+                <VerticalStackLayout
+                Spacing="5">
+
+                    <Label
+                    Text="Fresh Milk Delivered Daily 🥛"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                    <Label
+                    Text="Choose your favourite milk and add it to your cart."
+                    FontSize="14"
+                    TextColor="{AppThemeBinding Light=Gray, Dark=#BDBDBD}" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+  
+
+</ContentPage>
