@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
+    x:Class="MauiAppMVVMDEMO.Pages.QRScanner.QRScannerPage"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- ================================================= -->
+        <!-- HEADER -->
+        <!-- ================================================= -->
+
+        <Grid
+            Grid.Row="0"
+            Padding="16,14"
+            ColumnDefinitions="Auto,*"
+            BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
+
+            <!-- BACK BUTTON -->
+
+            <Button
+                Grid.Column="0"
+                Text="‹"
+                FontSize="32"
+                TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                BackgroundColor="Transparent"
+                Padding="0"
+                WidthRequest="45"
+                HeightRequest="45"
+                Clicked="OnBackClicked" />
+
+            <!-- TITLE -->
+
+            <Label
+                Grid.Column="1"
+                Text="Scan Milk QR"
+                FontSize="22"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                VerticalOptions="Center" />
+
+        </Grid>
+
+
+        <!-- ================================================= -->
+        <!-- CAMERA -->
+        <!-- ================================================= -->
+
+        <Grid
+            Grid.Row="1"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill"
+            BackgroundColor="Black">
+
+            <zxing:CameraBarcodeReaderView
+                x:Name="cameraBarcodeReaderView"
+                BarcodesDetected="BarcodesDetected"
+                CameraLocation="Rear" />
+
+            <!-- ============================================= -->
+            <!-- SCAN FRAME -->
+            <!-- ============================================= -->
+
+            <Border
+                WidthRequest="260"
+                HeightRequest="260"
+                Stroke="White"
+                StrokeThickness="2"
+                BackgroundColor="Transparent"
+                HorizontalOptions="Center"
+                VerticalOptions="Center">
+
+                <Grid>
+
+                    <!-- TOP LEFT -->
+
+                    <BoxView
+                        WidthRequest="35"
+                        HeightRequest="3"
+                        BackgroundColor="White"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Start" />
+
+                    <BoxView
+                        WidthRequest="3"
+                        HeightRequest="35"
+                        BackgroundColor="White"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Start" />
+
+
+                    <!-- TOP RIGHT -->
+
+                    <BoxView
+                        WidthRequest="35"
+                        HeightRequest="3"
+                        BackgroundColor="White"
+                        HorizontalOptions="End"
+                        VerticalOptions="Start" />
+
+                    <BoxView
+                        WidthRequest="3"
+                        HeightRequest="35"
+                        BackgroundColor="White"
+                        HorizontalOptions="End"
+                        VerticalOptions="Start" />
+
+
+                    <!-- BOTTOM LEFT -->
+
+                    <BoxView
+                        WidthRequest="35"
+                        HeightRequest="3"
+                        BackgroundColor="White"
+                        HorizontalOptions="Start"
+                        VerticalOptions="End" />
+
+                    <BoxView
+                        WidthRequest="3"
+                        HeightRequest="35"
+                        BackgroundColor="White"
+                        HorizontalOptions="Start"
+                        VerticalOptions="End" />
+
+
+                    <!-- BOTTOM RIGHT -->
+
+                    <BoxView
+                        WidthRequest="35"
+                        HeightRequest="3"
+                        BackgroundColor="White"
+                        HorizontalOptions="End"
+                        VerticalOptions="End" />
+
+                    <BoxView
+                        WidthRequest="3"
+                        HeightRequest="35"
+                        BackgroundColor="White"
+                        HorizontalOptions="End"
+                        VerticalOptions="End" />
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+
+        <!-- ================================================= -->
+        <!-- BOTTOM INSTRUCTION -->
+        <!-- ================================================= -->
+
+        <VerticalStackLayout
+            Grid.Row="2"
+            Padding="20,18,20,30"
+            Spacing="6"
+            BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
+
+            <!-- MAIN INSTRUCTION -->
+
+            <Label
+                Text="Scan the QR code on your milk packet"
+                FontSize="17"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                HorizontalTextAlignment="Center" />
+
+            <!-- SECONDARY INSTRUCTION -->
+
+            <Label
+                Text="Keep the QR code inside the frame"
+                FontSize="14"
+                TextColor="{AppThemeBinding Light=#666666, Dark=#BDBDBD}"
+                HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>
+

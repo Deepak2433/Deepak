@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMVVMDEMO.Pages.QRScanner.MilkPacketDetailsPage"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="#F7F7F7">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- ================================================= -->
+        <!-- HEADER -->
+        <!-- ================================================= -->
+
+        <Grid
+            Grid.Row="0"
+            Padding="16,12"
+            ColumnDefinitions="Auto,*"
+            BackgroundColor="White">
+
+            <Button
+                Grid.Column="0"
+                Text="‹"
+                FontSize="32"
+                TextColor="Black"
+                BackgroundColor="Transparent"
+                Padding="0"
+                WidthRequest="45"
+                HeightRequest="45"
+                Clicked="OnBackClicked" />
+
+            <Label
+                Grid.Column="1"
+                Text="Milk Packet Details"
+                FontSize="22"
+                FontAttributes="Bold"
+                TextColor="Black"
+                VerticalOptions="Center" />
+
+        </Grid>
+
+
+        <!-- ================================================= -->
+        <!-- DETAILS -->
+        <!-- ================================================= -->
+
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout
+                Padding="16,24"
+                Spacing="14">
+
+                <!-- ================================================= -->
+                <!-- PRODUCT NAME -->
+                <!-- ================================================= -->
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E5E5E5"
+                    StrokeThickness="1"
+                    Padding="16"
+                    StrokeShape="RoundRectangle 16">
+
+                    <VerticalStackLayout Spacing="5">
+
+                        <Label
+                            Text="Product Name"
+                            FontSize="14"
+                            TextColor="Gray" />
+
+                        <Label
+                            x:Name="productNameLabel"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="Black" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+
+                <!-- ================================================= -->
+                <!-- MILK TYPE -->
+                <!-- ================================================= -->
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E5E5E5"
+                    StrokeThickness="1"
+                    Padding="16"
+                    StrokeShape="RoundRectangle 16">
+
+                    <VerticalStackLayout Spacing="5">
+
+                        <Label
+                            Text="Milk Type"
+                            FontSize="14"
+                            TextColor="Gray" />
+
+                        <Label
+                            x:Name="milkTypeLabel"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="Black" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+
+                <!-- ================================================= -->
+                <!-- NET QUANTITY -->
+                <!-- ================================================= -->
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E5E5E5"
+                    StrokeThickness="1"
+                    Padding="16"
+                    StrokeShape="RoundRectangle 16">
+
+                    <VerticalStackLayout Spacing="5">
+
+                        <Label
+                            Text="Net Quantity"
+                            FontSize="14"
+                            TextColor="Gray" />
+
+                        <Label
+                            x:Name="netQuantityLabel"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="Black" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+
+                <!-- ================================================= -->
+                <!-- MRP -->
+                <!-- ================================================= -->
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E5E5E5"
+                    StrokeThickness="1"
+                    Padding="16"
+                    StrokeShape="RoundRectangle 16">
+
+                    <VerticalStackLayout Spacing="5">
+
+                        <Label
+                            Text="MRP"
+                            FontSize="14"
+                            TextColor="Gray" />
+
+                        <Label
+                            x:Name="mrpLabel"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            TextColor="Black" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>
+
