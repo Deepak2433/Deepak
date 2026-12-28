@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMVVMDEMO.DatabaseTest.TailscaleTestPage"
+    Title="Tailscale Connection Test"
+    BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="25"
+            Spacing="20"
+            VerticalOptions="Center">
+
+            <Label
+                Text="FreshFarm Database Test"
+                FontSize="25"
+                FontAttributes="Bold"
+                TextColor="Black"
+                HorizontalOptions="Center"/>
+
+            <Label
+                Text="Testing Android to Windows SQL Server"
+                FontSize="14"
+                TextColor="Gray"
+                HorizontalOptions="Center"/>
+
+            <Border
+                Stroke="#DDDDDD"
+                StrokeThickness="1"
+                Padding="15"
+                StrokeShape="RoundRectangle 12">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        Text="Windows Tailscale IP"
+                        FontAttributes="Bold"
+                        TextColor="Black"/>
+
+                    <Label
+                        Text="100.115.172.20"
+                        FontSize="18"
+                        TextColor="Blue"/>
+
+                    <Label
+                        Text="SQL Server Port: 51212"
+                        TextColor="Black"/>
+
+                    <Label
+                        Text="Database: FreshFarm_Mobile"
+                        TextColor="Black"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Button
+                x:Name="TestButton"
+                Text="TEST CONNECTION"
+                BackgroundColor="#16864A"
+                TextColor="White"
+                FontAttributes="Bold"
+                HeightRequest="55"
+                Clicked="TestButton_Clicked"/>
+
+            <ActivityIndicator
+                x:Name="LoadingIndicator"
+                IsRunning="False"
+                IsVisible="False"
+                Color="#16864A"/>
+
+            <Label
+                x:Name="ResultLabel"
+                Text="Waiting for connection test..."
+                FontSize="16"
+                TextColor="Gray"
+                HorizontalTextAlignment="Center"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
