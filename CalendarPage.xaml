@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMVVMDEMO.Pages.CalendarPages.CalendarPage"
+    xmlns:controls="clr-namespace:MauiAppMVVMDEMO.Pages.Common.Controls"
+    BackgroundColor="White"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- ================= HEADER ================= -->
+
+        <Grid
+            Grid.Row="0"
+            Padding="18,12,18,5"
+            RowDefinitions="Auto,Auto">
+
+            <controls:UniversalBackButton
+                Grid.Row="0"
+                
+             
+                HorizontalOptions="Start"
+                />
+
+            <Label
+                Grid.Row="1"
+                Text="Add Item"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="Black"
+                Margin="2,8,0,5"/>
+
+        </Grid>
+
+
+        <!-- ================= MAIN ================= -->
+
+        <ScrollView
+            Grid.Row="1"
+            VerticalScrollBarVisibility="Never">
+
+            <VerticalStackLayout
+                Padding="18,12,18,20"
+                Spacing="18">
+
+
+                <!-- ================= PRODUCT ================= -->
+
+                <Border
+                    BackgroundColor="#F7F7F7"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="12">
+
+                    <Grid
+                        ColumnDefinitions="82,*,Auto"
+                        ColumnSpacing="12"
+                        MinimumHeightRequest="82">
+
+                        <Border
+                            Grid.Column="0"
+                            WidthRequest="76"
+                            HeightRequest="76"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            VerticalOptions="Center">
+
+                            <Image
+                                x:Name="ProductImage"
+                               
+                                Aspect="AspectFit"
+                                Margin="5"/>
+
+                        </Border>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            VerticalOptions="Center"
+                            Spacing="3">
+
+                            <Label
+                                x:Name="ProductNameLabel"
+                               
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="Black"/>
+
+                            <Label
+                                x:Name="ProductUnitLabel"
+                                Text="500 ML"
+                                FontSize="14"
+                                TextColor="#777777"/>
+
+                        </VerticalStackLayout>
+
+                        <Label
+                            Grid.Column="2"
+                            x:Name="ProductPriceLabel"
+                            
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="Black"
+                            VerticalOptions="Center"/>
+
+                    </Grid>
+
+                </Border>
+
+
+                <!-- ================= DATE + QUANTITY ================= -->
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#DDDDDD"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="16">
+
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label
+                            Text="Select Date"
+                            FontSize="17"
+                            TextColor="#555555"/>
+
+
+                        <!-- ================= DATE BOX ================= -->
+
+                        <Border
+                            x:Name="DateBorder"
+                            HeightRequest="58"
+                            Stroke="#BDBDBD"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 14"
+                            BackgroundColor="White"
+                            Padding="14,0">
+
+                            <Grid
+                                ColumnDefinitions="*,50"
+                                VerticalOptions="Center">
+
+                                <!-- DATE TEXT -->
+
+                                <Label
+                                    x:Name="DateLabel"
+                                    Grid.Column="0"
+                                    Text="Select Date"
+                                    FontSize="16"
+                                    TextColor="#777777"
+                                    VerticalOptions="Center"/>
+
+
+                                <!-- CALENDAR ICON AREA -->
+
+                                <Grid
+                                    Grid.Column="1"
+                                    WidthRequest="45"
+                                    HeightRequest="45"
+                                    HorizontalOptions="End"
+                                    VerticalOptions="Center">
+
+                                    <!-- ICON -->
+
+                                    <Image
+                                        Source="calendar.png"
+                                        WidthRequest="25"
+                                        HeightRequest="25"
+                                        Aspect="AspectFit"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"
+                                        InputTransparent="True"/>
+
+
+                                    <!-- ACTUAL DATE PICKER -->
+
+                                    <DatePicker
+                                        x:Name="HiddenDatePicker"
+                                        WidthRequest="45"
+                                       HeightRequest="45"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"
+                                        Opacity="0.02"
+                                        MinimumDate="2020-01-01"
+                                        DateSelected="HiddenDatePicker_DateSelected"/>
+
+                                </Grid>
+
+                            </Grid>
+
+                        </Border>
+
+
+                        <!-- ================= QUANTITY ================= -->
+
+                        <!-- ================= QUANTITY ================= -->
+
+                        <Grid
+    ColumnDefinitions="*,Auto"
+    Margin="0,10,0,0"
+    VerticalOptions="Center">
+
+                            <!-- SELECT QUANTITY LABEL -->
+
+                            <Label
+        Grid.Column="0"
+        Text="Select Quantity"
+        FontSize="17"
+        TextColor="Black"
+        VerticalOptions="Center"/>
+
+
+                            <!-- ================= QUANTITY CONTROLS ================= -->
+
+                            <Border
+        x:Name="QuantityControlBorder"
+        Grid.Column="1"
+        HeightRequest="48"
+        WidthRequest="130"
+        BackgroundColor="White"
+        Stroke="#DDDDDD"
+        StrokeThickness="1"
+        StrokeShape="RoundRectangle 14">
+
+                                <Grid
+            ColumnDefinitions="*,*,*">
+
+                                    <!-- MINUS -->
+
+                                    <Button
+                Grid.Column="0"
+                Text="−"
+                FontSize="22"
+                TextColor="Black"
+                BackgroundColor="Transparent"
+                Padding="0"
+                Clicked="MinusButton_Clicked"/>
+
+
+                                    <!-- ================= EDITABLE QUANTITY ================= -->
+
+                                    <Grid
+                Grid.Column="1"
+                HorizontalOptions="Fill"
+                VerticalOptions="Fill">
+
+                                        <!-- DISPLAY -->
+
+                                        <Label
+                    x:Name="QuantityLabel"
+                    Text="0"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    TextColor="Black"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill">
+
+                                            <Label.GestureRecognizers>
+
+                                                <TapGestureRecognizer
+                            Tapped="QuantityLabel_Tapped"/>
+
+                                            </Label.GestureRecognizers>
+
+                                        </Label>
+
+
+                                        <!-- EDIT -->
+
+                                        <Entry
+                    x:Name="QuantityEntry"
+                    Text="0"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    Keyboard="Numeric"
+                    TextColor="Black"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    WidthRequest="90"
+                    HeightRequest="46"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill"
+                    BackgroundColor="Transparent"
+                    ClearButtonVisibility="Never"
+                    IsVisible="False"
+                    Completed="QuantityEntry_Completed"
+                    Unfocused="QuantityEntry_Unfocused"
+                    TextChanged="QuantityEntry_TextChanged"/>
+
+                                    </Grid>
+
+
+                                    <!-- PLUS -->
+
+                                    <Button
+                Grid.Column="2"
+                Text="+"
+                FontSize="22"
+                TextColor="Black"
+                BackgroundColor="Transparent"
+                Padding="0"
+                Clicked="PlusButton_Clicked"/>
+
+                                </Grid>
+
+                            </Border>
+
+
+                            <!-- ================= ADD ITEM BUTTON ================= -->
+
+                            <Button
+        x:Name="AddItemButton"
+        Grid.Column="1"
+        Text="Add Item"
+        FontSize="15"
+        FontAttributes="Bold"
+        TextColor="White"
+        BackgroundColor="Black"
+        CornerRadius="20"
+        HeightRequest="42"
+        Padding="18,0"
+        IsVisible="False"
+        Clicked="AddItemButton_Clicked"/>
+
+                        </Grid>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+
+                <!-- ================= TOTAL ================= -->
+
+                <Grid
+                    ColumnDefinitions="*,Auto"
+                    Padding="3,2">
+
+                    <Label
+                        Text="Total"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="Black"/>
+
+                    <Label
+                        x:Name="TotalPriceLabel"
+                        Grid.Column="1"
+                        Text="₹76"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="Black"/>
+
+                </Grid>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+
+        <!-- ================= PLACE ORDER ================= -->
+
+        <Border
+            Grid.Row="2"
+            BackgroundColor="White"
+            StrokeThickness="0"
+            Padding="18,8,18,18">
+
+            <Button
+                x:Name="PlaceOrderButton"
+                Text="Place Order"
+                FontSize="17"
+                FontAttributes="Bold"
+                TextColor="#AAAAAA"
+                BackgroundColor="#E9E6E9"
+                CornerRadius="24"
+                HeightRequest="52"
+                IsEnabled="False"
+                Clicked="PlaceOrderButton_Clicked"/>
+
+        </Border>
+
+    </Grid>
+
+</ContentPage>
