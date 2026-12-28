@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="MauiAppMVVMDEMO.AdminPages.AddProductPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="18">
+
+            <Label
+                Text="Add Product"
+                FontSize="25"
+                FontAttributes="Bold"
+                TextColor="#222222"/>
+
+            <!-- Product Name -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Product Name" FontAttributes="Bold"/>
+                <Entry
+                    x:Name="ProductNameEntry"
+                    Placeholder="Enter product name"/>
+            </VerticalStackLayout>
+
+            <!-- Category -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Product Category" FontAttributes="Bold"/>
+                <Picker
+                    x:Name="CategoryPicker"
+                    Title="Select category"
+                    ItemDisplayBinding="{Binding CategoryName}"/>
+            </VerticalStackLayout>
+
+            <!-- Unit -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Product Unit" FontAttributes="Bold"/>
+                <Picker
+                    x:Name="UnitPicker"
+                    Title="Select unit"
+                    ItemDisplayBinding="{Binding UnitName}"/>
+            </VerticalStackLayout>
+
+            <!-- Shelf Life -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Shelf Life (Days)" FontAttributes="Bold"/>
+                <Entry
+                    x:Name="ShelfLifeEntry"
+                    Placeholder="Enter shelf life"
+                    Keyboard="Numeric"/>
+            </VerticalStackLayout>
+            <!-- MRP AND SELLING PRICE -->
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                <VerticalStackLayout Grid.Column="0" Spacing="6">
+                    <Label Text="MRP (₹)" FontAttributes="Bold"/>
+
+                    <Entry
+            x:Name="MRPEntry"
+            Placeholder="Enter MRP"
+            Keyboard="Numeric"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                    <Label Text="Selling Price (₹)" FontAttributes="Bold"/>
+
+                    <Entry
+            x:Name="SPEntry"
+            Placeholder="Enter selling price"
+            Keyboard="Numeric"/>
+                </VerticalStackLayout>
+
+            </Grid>
+
+            <!-- Description -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Description" FontAttributes="Bold"/>
+                <Editor
+                    x:Name="DescriptionEditor"
+                    Placeholder="Enter product description"
+                    AutoSize="TextChanges"
+                    HeightRequest="100"/>
+            </VerticalStackLayout>
+
+            <!-- Captions -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout Grid.Column="0" Spacing="6">
+                    <Label Text="Caption 1" FontAttributes="Bold"/>
+                    <Entry
+                        x:Name="Caption1Entry"
+                        Placeholder="Caption 1"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                    <Label Text="Caption 2" FontAttributes="Bold"/>
+                    <Entry
+                        x:Name="Caption2Entry"
+                        Placeholder="Caption 2"/>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Product Image -->
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Product Image" FontAttributes="Bold"/>
+
+                <Border
+                    Stroke="#CCCCCC"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="15">
+
+                    <VerticalStackLayout
+                        HorizontalOptions="Center"
+                        Spacing="10">
+
+                        <Image
+                            x:Name="ProductImagePreview"
+                            HeightRequest="130"
+                            WidthRequest="130"
+                            Aspect="AspectFit"
+                            Source="dotnet_bot.png"/>
+
+                        <Button
+                            Text="Select Product Image"
+                            BackgroundColor="#287A45"
+                            TextColor="White"
+                            Clicked="OnSelectImageClicked"/>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Active Status -->
+            <HorizontalStackLayout
+                Spacing="12"
+                VerticalOptions="Center">
+
+                <Label
+                    Text="Product Active"
+                    FontAttributes="Bold"
+                    VerticalOptions="Center"/>
+
+                <Switch
+                    x:Name="IsActiveSwitch"
+                    IsToggled="True"/>
+            </HorizontalStackLayout>
+
+            <!-- Buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                <Button
+                    Grid.Column="0"
+                    Text="Cancel"
+                    BackgroundColor="#777777"
+                    TextColor="White"
+                    Clicked="OnCancelClicked"/>
+
+                <Button
+                    x:Name="SaveProductButton"
+                    Grid.Column="1"
+                    Text="Save Product"
+                    BackgroundColor="#287A45"
+                    TextColor="White"
+                    Clicked="OnSaveProductClicked"/>
+
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

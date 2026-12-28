@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="MauiAppMVVMDEMO.AdminPages.AdminUsersPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Grid
+        Padding="20"
+        RowDefinitions="Auto,Auto,Auto,*"
+        RowSpacing="15"
+        BackgroundColor="#F5F6FA">
+
+        <!-- PAGE HEADER -->
+        <Grid
+            Grid.Row="0"
+            ColumnDefinitions="*,Auto"
+            ColumnSpacing="10">
+
+            <VerticalStackLayout
+                Grid.Column="0"
+                Spacing="4">
+
+                <Label
+                    Text="Manage Users"
+                    FontSize="25"
+                    FontAttributes="Bold"
+                    TextColor="#202124" />
+
+                <Label
+                    Text="View and manage application users"
+                    FontSize="13"
+                    TextColor="Gray" />
+
+            </VerticalStackLayout>
+
+            <Button
+                Grid.Column="1"
+                Text="+ Add User"
+                BackgroundColor="#1976D2"
+                TextColor="White"
+                CornerRadius="8"
+                Padding="15,8"
+                VerticalOptions="Center"
+                Clicked="OnAddUserClicked" />
+
+        </Grid>
+
+        <!-- SEARCH -->
+        <SearchBar
+            Grid.Row="1"
+            x:Name="UserSearchBar"
+            Placeholder="Search username, name or user ID"
+            BackgroundColor="White"
+            TextChanged="OnSearchTextChanged" />
+
+        <!-- USER COUNT -->
+        <Label
+            Grid.Row="2"
+            x:Name="UserCountLabel"
+            Text="Total Users: 0"
+            FontSize="14"
+            FontAttributes="Bold"
+            TextColor="#444444"
+            VerticalOptions="Center" />
+
+        <!-- USER CARDS -->
+        <CollectionView
+            Grid.Row="3"
+            x:Name="UsersCollectionView"
+            ItemsSource="{Binding Users}"
+            SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout
+                    Padding="20"
+                    Spacing="8"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center">
+
+                    <Label
+                        Text="No users found"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="Gray"
+                        HorizontalTextAlignment="Center" />
+
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border
+                        BackgroundColor="White"
+                        Stroke="#E0E0E0"
+                        StrokeThickness="1"
+                        Padding="15"
+                        Margin="0,5"
+                        StrokeShape="RoundRectangle 12">
+
+                        <VerticalStackLayout Spacing="11">
+
+                            <!-- USERNAME -->
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <VerticalStackLayout Spacing="2">
+                                    <Label
+                                        Text="Username"
+                                        FontSize="12"
+                                        TextColor="Gray" />
+
+                                    <Label
+                                        Text="{Binding Username}"
+                                        FontSize="16"
+                                        FontAttributes="Bold"
+                                        TextColor="#202124" />
+                                </VerticalStackLayout>
+
+                                <!-- DELETE -->
+                                <ImageButton
+                                    Grid.Column="1"
+                                    Source="delete.png"
+                                    Padding="8,0"
+                                    WidthRequest="18"
+                                    HeightRequest="18"
+                                    Clicked="OnDeleteUserClicked"
+                                    CommandParameter="{Binding .}" />
+
+                            </Grid>
+
+                            <!-- PASSWORD -->
+                            <VerticalStackLayout Spacing="2">
+                                <Label
+                                    Text="Password"
+                                    FontSize="12"
+                                    TextColor="Gray" />
+
+                                <Label
+                                    Text="••••••••"
+                                    FontSize="15"
+                                    TextColor="#333333" />
+                            </VerticalStackLayout>
+
+                            <!-- USER ID -->
+                            <VerticalStackLayout Spacing="2">
+                                <Label
+                                    Text="User ID"
+                                    FontSize="12"
+                                    TextColor="Gray" />
+
+                                <Label
+                                    Text="{Binding Id}"
+                                    FontSize="13"
+                                    TextColor="#333333" />
+                            </VerticalStackLayout>
+
+                            <!-- FULL NAME -->
+                            <VerticalStackLayout Spacing="2">
+                                <Label
+                                    Text="Full Name"
+                                    FontSize="12"
+                                    TextColor="Gray" />
+
+                                <Label
+                                    Text="{Binding FullName}"
+                                    FontSize="15"
+                                    FontAttributes="Bold"
+                                    TextColor="#202124" />
+                            </VerticalStackLayout>
+
+                            <!-- ACCOUNT STATUS -->
+                            <VerticalStackLayout Spacing="2">
+                                <Label
+                                    Text="Account Status"
+                                    FontSize="12"
+                                    TextColor="Gray" />
+
+                                <Label
+                                    Text="{Binding AccountStatus}"
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    TextColor="{Binding StatusColor}" />
+                            </VerticalStackLayout>
+
+                            <!-- APPLICATION ROLE -->
+                            <VerticalStackLayout Spacing="2">
+                                <Label
+                                    Text="Application Role"
+                                    FontSize="12"
+                                    TextColor="Gray" />
+
+                                <Label
+                                    Text="{Binding AppRole}"
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    TextColor="#1976D2" />
+                            </VerticalStackLayout>
+
+                            <!-- ACTION BUTTONS -->
+                            <Grid
+                                ColumnDefinitions="*,*"
+                                ColumnSpacing="10"
+                                Margin="0,5,0,0">
+
+                                <Button
+                                    Grid.Column="0"
+                                    Text="Edit User"
+                                    BackgroundColor="#1976D2"
+                                    TextColor="White"
+                                    CornerRadius="8"
+                                    FontSize="13"
+                                    Clicked="OnEditUserClicked"
+                                    CommandParameter="{Binding .}" />
+
+                                <Button
+                                    Grid.Column="1"
+                                    Text="{Binding AccountActionText}"
+                                    BackgroundColor="{Binding AccountActionColor}"
+                                    TextColor="White"
+                                    CornerRadius="8"
+                                    FontSize="13"
+                                    Clicked="OnAccountActionClicked"
+                                    CommandParameter="{Binding .}" />
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentView>

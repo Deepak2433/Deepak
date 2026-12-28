@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMVVMDEMO.AdminPages.AddUserPage"
+    BackgroundColor="{AppThemeBinding Light=#F3F5FC, Dark=#111827}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="15">
+
+            <!-- HEADER -->
+            <Grid ColumnDefinitions="*,Auto">
+
+                <Label Text="Add New User"
+                       FontSize="25"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=#202431, Dark=White}"
+                       VerticalOptions="Center"/>
+
+                <Button Grid.Column="1"
+                        Text="← Back"
+                        Clicked="OnBackClicked"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#263244}"
+                        TextColor="{AppThemeBinding Light=#333333, Dark=White}"
+                        CornerRadius="10"
+                        Padding="14,8"
+                        VerticalOptions="Center"/>
+
+            </Grid>
+
+            <Label Text="Enter the user's account information"
+                   FontSize="13"
+                   TextColor="Gray"/>
+
+            <!-- USER LOGIN INFORMATION -->
+
+            <Label Text="Username / Login ID"/>
+
+            <Entry x:Name="UsernameEntry"
+                   Placeholder="Enter login ID"/>
+
+            <Label Text="Password"/>
+
+            <Entry x:Name="PasswordEntry"
+                   Placeholder="Enter password"
+                   IsPassword="True"/>
+
+            <Label Text="Confirm Password"/>
+
+            <Entry x:Name="ConfirmPasswordEntry"
+                   Placeholder="Confirm password"
+                   IsPassword="True"/>
+
+            <!-- APPLICATION ROLE -->
+
+            <Label Text="Application Role"/>
+
+            <Picker x:Name="AppRolePicker"
+                    Title="Select application role">
+
+                <Picker.Items>
+                    <x:String>Admin</x:String>
+                    <x:String>Customer</x:String>
+                </Picker.Items>
+
+            </Picker>
+
+            <!-- SAVE -->
+
+            <Button Text="Save User"
+                    Clicked="OnSaveUserClicked"
+                    BackgroundColor="#16834A"
+                    TextColor="White"
+                    CornerRadius="12"
+                    HeightRequest="50"/>
+
+            <!-- CANCEL -->
+
+            <Button Text="Cancel"
+                    Clicked="OnCancelClicked"
+                    BackgroundColor="{AppThemeBinding Light=#E5E7EB, Dark=#374151}"
+                    TextColor="{AppThemeBinding Light=#333333, Dark=White}"
+                    CornerRadius="12"
+                    HeightRequest="50"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

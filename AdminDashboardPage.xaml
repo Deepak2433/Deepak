@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiAppMVVMDEMO.AdminPages"
+    xmlns:subscription="clr-namespace:MauiAppMVVMDEMO.AdminPages.SubscriptionPages"
+    xmlns:orders="clr-namespace:MauiAppMVVMDEMO.AdminPages.OrderPages"
+    
+    x:Class="MauiAppMVVMDEMO.AdminPages.AdminDashboardPage"
+    Title="Dashboard"
+    BackgroundColor="{AppThemeBinding Light=#F3F5FC, Dark=#111827}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+
+            <!-- SIDEBAR BUTTON STYLE -->
+            <Style x:Key="MenuButtonStyle"
+                   TargetType="Button">
+
+                <Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light=Transparent, Dark=Transparent}"/>
+
+                <Setter Property="TextColor"
+                        Value="{AppThemeBinding Light=#555555, Dark=#E5E7EB}"/>
+
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="HorizontalOptions" Value="Fill"/>
+                <Setter Property="Padding" Value="10,12"/>
+
+            </Style>
+
+            <!-- DASHBOARD MODULE BUTTON STYLE -->
+            <Style x:Key="ModuleButtonStyle"
+                   TargetType="Button">
+
+                <Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light=White, Dark=#1F2937}"/>
+
+                <Setter Property="TextColor"
+                        Value="{AppThemeBinding Light=#333333, Dark=#F9FAFB}"/>
+
+                <Setter Property="FontSize" Value="15"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="CornerRadius" Value="14"/>
+                <Setter Property="HeightRequest" Value="75"/>
+
+            </Style>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid ColumnDefinitions="220,*">
+
+        <!-- ================================= -->
+        <!-- LEFT SIDEBAR - ALWAYS VISIBLE -->
+        <!-- ================================= -->
+
+        <ScrollView Grid.Column="0"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1F2937}">
+
+            <VerticalStackLayout Padding="18"
+                                 Spacing="15">
+
+                <Label Text="🥛 FreshFarm"
+                       FontSize="23"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=#159B68, Dark=#34D399}"
+                       Margin="0,10,0,25"/>
+
+                <Label Text="MAIN"
+                       FontSize="12"
+                       TextColor="{AppThemeBinding Light=#888888, Dark=#9CA3AF}"/>
+
+                <!-- DASHBOARD -->
+                <Button x:Name="DashboardMenuButton"
+                        Text="▦  Dashboard"
+                        BackgroundColor="{AppThemeBinding Light=#E8F8F1, Dark=#064E3B}"
+                        TextColor="{AppThemeBinding Light=#159B68, Dark=#6EE7B7}"
+                        FontAttributes="Bold"
+                        HorizontalOptions="Fill"
+                        Clicked="OnDashboardClicked"/>
+
+                <!-- USERS -->
+                <Button x:Name="UsersMenuButton"
+                        Text="♙  Users"
+                        Style="{StaticResource MenuButtonStyle}"
+                        Clicked="OnModuleClicked"/>
+
+                <Button
+    x:Name="ProductsMenuButton"
+    Text="□  Products"
+    Style="{StaticResource MenuButtonStyle}"
+    Clicked="OnModuleClicked"/>
+
+
+                <Button
+    x:Name="SubscriptionsMenuButton"
+    Text="▤  Subscriptions"
+    Style="{StaticResource MenuButtonStyle}"
+    Clicked="OnModuleClicked"/>
+
+                <Button x:Name="OrdersMenuButton"
+        Text="▣  Orders"
+        Style="{StaticResource MenuButtonStyle}"
+        Clicked="OnModuleClicked"/>
+
+                <Button Text="♧  Deliveries"
+                        Style="{StaticResource MenuButtonStyle}"
+                        Clicked="OnModuleClicked"/>
+
+                <Button Text="⌖  Addresses"
+                        Style="{StaticResource MenuButtonStyle}"
+                        Clicked="OnModuleClicked"/>
+
+                <BoxView HeightRequest="1"
+                         BackgroundColor="{AppThemeBinding Light=#EEEEEE, Dark=#374151}"
+                         Margin="0,12"/>
+
+                <Label Text="OTHER"
+                       FontSize="12"
+                       TextColor="{AppThemeBinding Light=#888888, Dark=#9CA3AF}"/>
+
+                <Button Text="⚙  Preferences"
+                        Style="{StaticResource MenuButtonStyle}"
+                        Clicked="OnModuleClicked"/>
+
+                <Button Text="▤  Reports"
+                        Style="{StaticResource MenuButtonStyle}"
+                        Clicked="OnModuleClicked"/>
+
+                <Button Text="⚙  Settings"
+                        Style="{StaticResource MenuButtonStyle}"
+                        Clicked="OnModuleClicked"/>
+
+                <Button Text="⇥  Logout"
+                        BackgroundColor="{AppThemeBinding Light=#FFF0F0, Dark=#451A1A}"
+                        TextColor="{AppThemeBinding Light=#D9534F, Dark=#FCA5A5}"
+                        Clicked="OnLogoutClicked"/>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+        <!-- ================================= -->
+        <!-- RIGHT MAIN CONTENT AREA -->
+        <!-- ================================= -->
+
+        <ContentView x:Name="MainContentArea"
+                     Grid.Column="1">
+
+            <Grid>
+
+                <!-- ================================= -->
+                <!-- DASHBOARD CONTENT -->
+                <!-- ================================= -->
+
+                <ScrollView x:Name="DashboardContent"
+                            IsVisible="True">
+
+                    <VerticalStackLayout Padding="24"
+                                         Spacing="22">
+
+                        <!-- HEADER -->
+
+                        <Grid ColumnDefinitions="*,Auto,Auto"
+                              ColumnSpacing="12">
+
+                            <VerticalStackLayout Spacing="4">
+
+                                <Label Text="Dashboard Overview"
+                                       FontSize="25"
+                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light=#20252D, Dark=#F9FAFB}"/>
+
+                                <Label Text="Welcome to FreshFarm Admin Panel"
+                                       FontSize="13"
+                                       TextColor="{AppThemeBinding Light=#777777, Dark=#9CA3AF}"/>
+
+                            </VerticalStackLayout>
+
+                            <!-- THEME BUTTON -->
+
+                            <Button Grid.Column="1"
+                                    x:Name="ThemeButton"
+                                    Text="Theme: System"
+                                    FontSize="11"
+                                    Padding="10,5"
+                                    VerticalOptions="Center"
+                                    BackgroundColor="{AppThemeBinding Light=#E8F8F1, Dark=#374151}"
+                                    TextColor="{AppThemeBinding Light=#159B68, Dark=#6EE7B7}"
+                                    Clicked="OnThemeClicked"/>
+
+                            <!-- ADMIN PROFILE -->
+
+                            <VerticalStackLayout Grid.Column="2"
+                                                 HorizontalOptions="End"
+                                                 VerticalOptions="Center"
+                                                 Spacing="3">
+
+                                <Label Text="Admin User"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light=#222222, Dark=#F9FAFB}"
+                                       HorizontalTextAlignment="End"/>
+
+                                <Label x:Name="AdminNameLabel"
+                                       Text="Admin User"
+                                       FontSize="12"
+                                       TextColor="{AppThemeBinding Light=#777777, Dark=#9CA3AF}"
+                                       HorizontalTextAlignment="End"/>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                        <!-- STATISTICS TITLE -->
+
+                        <Label Text="Business Overview"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light=#222222, Dark=#F9FAFB}"/>
+
+                        <!-- STATISTICS CARDS -->
+
+                        <Grid ColumnDefinitions="*,*"
+                              RowDefinitions="Auto,Auto"
+                              ColumnSpacing="12"
+                              RowSpacing="12">
+
+                            <!-- TOTAL USERS -->
+
+                            <Border Grid.Row="0"
+                                    Grid.Column="0"
+                                    BackgroundColor="#13A36F"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 16"
+                                    Padding="16">
+
+                                <VerticalStackLayout Spacing="8">
+
+                                    <Label Text="Total Users"
+                                           TextColor="White"
+                                           FontSize="14"/>
+
+                                    <Label Text="—"
+                                           TextColor="White"
+                                           FontSize="29"
+                                           FontAttributes="Bold"/>
+
+                                    <Label Text="Registered customers"
+                                           TextColor="#D9FFF0"
+                                           FontSize="11"/>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                            <!-- TOTAL PRODUCTS -->
+
+                            <Border Grid.Row="0"
+                                    Grid.Column="1"
+                                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1F2937}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 16"
+                                    Padding="16">
+
+                                <VerticalStackLayout Spacing="8">
+
+                                    <Label Text="Total Products"
+                                           TextColor="{AppThemeBinding Light=#555555, Dark=#D1D5DB}"
+                                           FontSize="14"/>
+
+                                    <Label Text="—"
+                                           TextColor="{AppThemeBinding Light=#222222, Dark=#F9FAFB}"
+                                           FontSize="29"
+                                           FontAttributes="Bold"/>
+
+                                    <Label Text="Available products"
+                                           TextColor="{AppThemeBinding Light=#777777, Dark=#9CA3AF}"
+                                           FontSize="11"/>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                            <!-- TOTAL ORDERS -->
+
+                            <Border Grid.Row="1"
+                                    Grid.Column="0"
+                                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1F2937}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 16"
+                                    Padding="16">
+
+                                <VerticalStackLayout Spacing="8">
+
+                                    <Label Text="Total Orders"
+                                           TextColor="{AppThemeBinding Light=#555555, Dark=#D1D5DB}"
+                                           FontSize="14"/>
+
+                                    <Label Text="—"
+                                           TextColor="{AppThemeBinding Light=#222222, Dark=#F9FAFB}"
+                                           FontSize="29"
+                                           FontAttributes="Bold"/>
+
+                                    <Label Text="Customer orders"
+                                           TextColor="{AppThemeBinding Light=#777777, Dark=#9CA3AF}"
+                                           FontSize="11"/>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                            <!-- TOTAL REVENUE -->
+
+                            <Border Grid.Row="1"
+                                    Grid.Column="1"
+                                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1F2937}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 16"
+                                    Padding="16">
+
+                                <VerticalStackLayout Spacing="8">
+
+                                    <Label Text="Total Revenue"
+                                           TextColor="{AppThemeBinding Light=#555555, Dark=#D1D5DB}"
+                                           FontSize="14"/>
+
+                                    <Label Text="₹ —"
+                                           TextColor="{AppThemeBinding Light=#222222, Dark=#F9FAFB}"
+                                           FontSize="29"
+                                           FontAttributes="Bold"/>
+
+                                    <Label Text="Order revenue"
+                                           TextColor="{AppThemeBinding Light=#777777, Dark=#9CA3AF}"
+                                           FontSize="11"/>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                        </Grid>
+
+                        <!-- MODULES TITLE -->
+
+                        <Label Text="Manage FreshFarm"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light=#222222, Dark=#F9FAFB}"/>
+
+                        <!-- MODULE BUTTONS -->
+
+                        <Grid ColumnDefinitions="*,*"
+                              RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                              ColumnSpacing="12"
+                              RowSpacing="12">
+
+                            <Button Grid.Row="0"
+                                    Grid.Column="0"
+                                    Text="Users"
+                                    Style="{StaticResource ModuleButtonStyle}"
+                                    Clicked="OnModuleClicked"/>
+
+                            <Button Grid.Row="0"
+                                    Grid.Column="1"
+                                    Text="Products"
+                                    Style="{StaticResource ModuleButtonStyle}"
+                                    Clicked="OnModuleClicked"/>
+
+                            <Button Grid.Row="1"
+                                    Grid.Column="0"
+                                    Text="Subscriptions"
+                                    Style="{StaticResource ModuleButtonStyle}"
+                                    Clicked="OnModuleClicked"/>
+
+                            <Button Grid.Row="1"
+                                    Grid.Column="1"
+                                    Text="Orders"
+                                    Style="{StaticResource ModuleButtonStyle}"
+                                    Clicked="OnModuleClicked"/>
+
+                            <Button Grid.Row="2"
+                                    Grid.Column="0"
+                                    Text="Deliveries"
+                                    Style="{StaticResource ModuleButtonStyle}"
+                                    Clicked="OnModuleClicked"/>
+
+                            <Button Grid.Row="2"
+                                    Grid.Column="1"
+                                    Text="Addresses"
+                                    Style="{StaticResource ModuleButtonStyle}"
+                                    Clicked="OnModuleClicked"/>
+
+                            <Button Grid.Row="3"
+                                    Grid.Column="0"
+                                    Text="Preferences"
+                                    Style="{StaticResource ModuleButtonStyle}"
+                                    Clicked="OnModuleClicked"/>
+
+                            <Button Grid.Row="3"
+                                    Grid.Column="1"
+                                    Text="Reports"
+                                    Style="{StaticResource ModuleButtonStyle}"
+                                    Clicked="OnModuleClicked"/>
+
+                            <Button Grid.Row="4"
+                                    Grid.Column="0"
+                                    Text="Settings"
+                                    Style="{StaticResource ModuleButtonStyle}"
+                                    Clicked="OnModuleClicked"/>
+
+                        </Grid>
+
+                        <!-- BOTTOM INFORMATION -->
+
+                        <Border BackgroundColor="{AppThemeBinding Light=White, Dark=#1F2937}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 16"
+                                Padding="18">
+
+                            <VerticalStackLayout Spacing="6">
+
+                                <Label Text="FreshFarm Administration"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light=#159B68, Dark=#34D399}"/>
+
+                                <Label Text="Manage your users, products, subscriptions, orders and deliveries from one place."
+                                       FontSize="13"
+                                       TextColor="{AppThemeBinding Light=#777777, Dark=#9CA3AF}"/>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                </ScrollView>
+
+                <!-- ================================= -->
+                <!-- USERS CONTENT -->
+                <!-- ================================= -->
+
+                <local:AdminUsersPage
+                    x:Name="UsersContent"
+                    IsVisible="False"/>
+
+                <!-- EDIT USER -->
+                <local:EditUserPage
+            x:Name="EditContent"
+            IsVisible="False"/>
+
+                <local:AddUserPage
+        x:Name="AddUserContent"
+        IsVisible="False"/>
+
+
+                <local:AdminProductsPage
+    x:Name="ProductsContent"
+    IsVisible="False"/>
+
+                <!-- ADD PRODUCT CONTENT -->
+                <local:AddProductPage
+    x:Name="AddProductContent"
+    IsVisible="False"/>
+
+                <!-- EDIT PRODUCT CONTENT -->
+                <local:EditProductPage
+    x:Name="EditProductContent"
+    IsVisible="False"/>
+
+                <!-- ADMIN SUBSCRIPTIONS CONTENT -->
+                <subscription:AdminSubscriptionsPage
+    x:Name="SubscriptionsContent"
+    IsVisible="False"/>
+
+                <subscription:AdminManageSubscriptionPage
+    x:Name="ManageSubscriptionContent"
+    IsVisible="False"/>
+
+                <!-- ADMIN ORDERS CONTENT -->
+                <orders:AdminOrdersPage
+    x:Name="OrdersContent"
+    IsVisible="False"/>
+
+                <orders:AdminEditOrderPage
+    x:Name="EditOrderContent"
+    IsVisible="False"/>
+
+                <orders:AdminOrderDetailsPage
+    x:Name="OrderDetailsContent"
+    IsVisible="False"/>
+
+
+            </Grid>
+
+        </ContentView>
+
+    </Grid>
+
+</ContentPage>

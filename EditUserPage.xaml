@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMVVMDEMO.AdminPages.EditUserPage"
+    BackgroundColor="#F5F6FA">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- HEADER -->
+            <Grid ColumnDefinitions="Auto,*">
+
+                <Button Text="‹ Back"
+                        Clicked="OnBackClicked"
+                        BackgroundColor="Transparent"
+                        TextColor="#16834A"
+                        Padding="5,0"/>
+
+                <Label Grid.Column="1"
+                       Text="Edit User Details"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#202938"
+                       VerticalOptions="Center"/>
+            </Grid>
+
+            <!-- USER ID -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="User ID"
+                       FontAttributes="Bold"
+                       TextColor="#475467"/>
+
+                <Entry x:Name="UserIdEntry"
+                       IsReadOnly="True"
+                       BackgroundColor="#E9EDF2"/>
+            </VerticalStackLayout>
+
+            <!-- USER NAME -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="User Name"
+                       FontAttributes="Bold"
+                       TextColor="#475467"/>
+
+                <Entry x:Name="NameEntry"
+                       Placeholder="Enter user name"/>
+            </VerticalStackLayout>
+
+            <!-- APPLICATION ROLE -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Application Role"
+                       FontAttributes="Bold"
+                       TextColor="#475467"/>
+
+                <Picker x:Name="AppRolePicker"
+                        Title="Select application role">
+
+                    <Picker.Items>
+                        <x:String>Admin</x:String>
+                        <x:String>Customer</x:String>
+                    </Picker.Items>
+
+                </Picker>
+            </VerticalStackLayout>
+
+            <!-- CURRENT PASSWORD -->
+            <VerticalStackLayout Spacing="5">
+
+                <Label Text="Current Password"
+                       FontAttributes="Bold"
+                       TextColor="#475467"/>
+
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="5">
+
+                    <Entry x:Name="CurrentPasswordEntry"
+                           IsReadOnly="True"
+                           IsPassword="True"
+                           BackgroundColor="#E9EDF2"
+                           VerticalOptions="Center"/>
+
+                    <Button Grid.Column="1"
+                            x:Name="CurrentPasswordEyeButton"
+                            Text="👁"
+                            Clicked="OnCurrentPasswordEyeClicked"
+                            BackgroundColor="Transparent"
+                            TextColor="#16834A"
+                            Padding="10,0"
+                            VerticalOptions="Center"/>
+
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- CHANGE PASSWORD -->
+            <VerticalStackLayout Spacing="5">
+
+                <Label Text="Change Password"
+                       FontAttributes="Bold"
+                       TextColor="#475467"/>
+
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="5">
+
+                    <Entry x:Name="NewPasswordEntry"
+                           Placeholder="Enter new password"
+                           IsPassword="True"
+                           VerticalOptions="Center"/>
+
+                    <Button Grid.Column="1"
+                            x:Name="NewPasswordEyeButton"
+                            Text="👁"
+                            Clicked="OnNewPasswordEyeClicked"
+                            BackgroundColor="Transparent"
+                            TextColor="#16834A"
+                            Padding="10,0"
+                            VerticalOptions="Center"/>
+
+                </Grid>
+
+                <Label Text="Leave blank if you do not want to change the password."
+                       FontSize="12"
+                       TextColor="Gray"/>
+
+            </VerticalStackLayout>
+
+            <!-- NO LOGIN MESSAGE -->
+            <Label x:Name="NoLoginLabel"
+                   Text="This user has no login account. Role and password cannot be changed."
+                   TextColor="#D97706"
+                   IsVisible="False"/>
+
+            <!-- LOADING -->
+            <ActivityIndicator x:Name="LoadingIndicator"
+                               IsRunning="False"
+                               IsVisible="False"
+                               Color="#16834A"/>
+
+            <!-- UPDATE -->
+            <Button Text="Update User"
+                    Clicked="OnUpdateUserClicked"
+                    BackgroundColor="#16834A"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HeightRequest="50"
+                    CornerRadius="10"/>
+
+            <!-- CANCEL -->
+            <Button Text="Cancel"
+                    Clicked="OnBackClicked"
+                    BackgroundColor="#E8EDF2"
+                    TextColor="#344054"
+                    HeightRequest="45"
+                    CornerRadius="10"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>
