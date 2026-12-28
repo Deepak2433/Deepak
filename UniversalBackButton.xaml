@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppMVVMDEMO.Pages.Common.Controls.UniversalBackButton"
+             WidthRequest="44"
+             HeightRequest="44">
+
+    <ImageButton
+        Source="left.png"
+        WidthRequest="44"
+        HeightRequest="44"
+        Padding="9"
+        BackgroundColor="Transparent"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"
+        Clicked="OnBackButton_Clicked" />
+
+</ContentView>
